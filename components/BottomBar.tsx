@@ -23,7 +23,7 @@ export function BottomBar() {
 
 
           <div className="mt-3 space-y-2 text-neutral-400">
-            <div className="text-[12px] tracking-[0.12em] text-neutral-500">Last updated 2026-04-18</div>
+            <div className="text-[12px] tracking-[0.12em] text-neutral-500">Last updated 2026-11-20</div>
             <div>Designed for clarity. Built to ship.</div>
           </div>
         </div>

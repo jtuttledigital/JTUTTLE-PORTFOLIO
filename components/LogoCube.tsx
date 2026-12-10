@@ -62,7 +62,26 @@ export function LogoCube({
     const mount = mountRef.current;
     if (!mount) return;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("webgl2", { antialias: true, alpha: true });
+      if (!context) throw new Error("WebGL is unavailable");
+      renderer = new THREE.WebGLRenderer({ canvas, context, antialias: true, alpha: true });
+    } catch {
+      const fallback = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      fallback.setAttribute("viewBox", "0 0 82.48 82.48");
+      fallback.setAttribute("width", String(size));
+      fallback.setAttribute("height", String(size));
+      fallback.setAttribute("aria-hidden", "true");
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", LOGO_PATH);
+      path.setAttribute("fill", "currentColor");
+      fallback.appendChild(path);
+      mount.appendChild(fallback);
+      mount.title = "John Tuttle";
+      return () => fallback.remove();
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(size, size);
     renderer.setClearColor(0x000000, 0);
@@ -164,10 +183,10 @@ export function LogoCube({
         mount.removeChild(renderer.domElement);
       }
     };
-  }, [size, fitPadding, cameraFovDeg]);
+  }, [size, fitPadding, cameraFovDeg, cameraOffsetX, cameraOffsetY]);
 
   function handleClick(event: MouseEvent<HTMLDivElement>) {
-    if (!interactive) return;
+    if (!interactive || !mountRef.current?.querySelector("canvas")) return;
     event.stopPropagation();
     pausedRef.current = !pausedRef.current;
     setPaused(pausedRef.current);

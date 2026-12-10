@@ -10,7 +10,7 @@ type ProjectGridProps = {
 };
 
 export function ProjectGrid({ onSelect }: ProjectGridProps) {
-  const preferredOrder = ["brand-designer", "dot-grid", "jt-cube"] as const;
+  const preferredOrder = ["signal", "brand-designer", "dot-grid", "jt-cube"] as const;
   const orderedProjects = [...projects].sort((a, b) => {
     const aIndex = preferredOrder.indexOf(a.slug as (typeof preferredOrder)[number]);
     const bIndex = preferredOrder.indexOf(b.slug as (typeof preferredOrder)[number]);
@@ -22,7 +22,7 @@ export function ProjectGrid({ onSelect }: ProjectGridProps) {
 
   return (
     <div className="grid md:grid-cols-3 gap-[15px]">
-      {orderedProjects.map((project: any) => (
+      {orderedProjects.map((project) => (
         <article
           key={project.slug}
           className="project-tile-card group rounded-xl border border-neutral-700/90 bg-panel/95 shadow-[0_8px_26px_rgba(0,0,0,0.28)]"
@@ -62,9 +62,10 @@ export function ProjectGrid({ onSelect }: ProjectGridProps) {
                 src={project.tileImage}
                 alt={project.title}
                 fill
+                unoptimized={project.preserveImageDetail}
                 className="object-cover transition-transform duration-200 ease-out group-hover:scale-[1.01]"
                 sizes="(min-width: 1024px) 33vw, 100vw"
-                priority={project.slug === "brand-designer"}
+                priority={project.slug === "signal" || project.slug === "brand-designer"}
               />
             )}
 

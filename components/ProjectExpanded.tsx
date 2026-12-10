@@ -14,7 +14,7 @@ type ProjectExpandedProps = {
   onBack?: () => void; // optional legacy support
 };
 
-function MediaCard({ media }: { media: ProjectMedia }) {
+function MediaCard({ media, preserveImageDetail }: { media: ProjectMedia; preserveImageDetail?: boolean }) {
   return (
     <figure
       className={[
@@ -27,9 +27,11 @@ function MediaCard({ media }: { media: ProjectMedia }) {
         <Image
           src={media.src}
           alt={media.alt}
-          width={1600}
-          height={1000}
-          className="w-full h-auto object-contain"
+          width={media.width ?? 1600}
+          height={media.height ?? 1000}
+          unoptimized={preserveImageDetail}
+          className="w-full h-auto object-contain mx-auto"
+          style={media.displayWidth ? { maxWidth: media.displayWidth } : undefined}
           sizes={
             media.span === "full"
               ? "(min-width: 1024px) 66vw, 100vw"
@@ -152,9 +154,10 @@ export function ProjectExpanded({
                 <Image
                   src={project.heroImage}
                   alt={project.title}
-                  width={3000}
-                  height={1688}
+                  width={project.heroWidth ?? 3000}
+                  height={project.heroHeight ?? 1688}
                   priority
+                  unoptimized={project.preserveImageDetail}
                   className="project-hero-media"
                   sizes="100vw"
                 />
@@ -278,7 +281,7 @@ export function ProjectExpanded({
           {mediaStack.length > 0 ? (
             <div className="mt-8 grid gap-7 md:grid-cols-2">
               {mediaStack.map((m) => (
-                <MediaCard key={`${m.src}-${m.alt}`} media={m} />
+                <MediaCard key={`${m.src}-${m.alt}`} media={m} preserveImageDetail={project.preserveImageDetail} />
               ))}
             </div>
           ) : null}

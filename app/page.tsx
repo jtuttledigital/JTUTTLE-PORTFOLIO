@@ -14,7 +14,7 @@ export default function HomePage() {
 
   const activeProject = useMemo(() => {
     if (!activeSlug) return null;
-    return projects.find((p: any) => p.slug === activeSlug) ?? null;
+    return projects.find((p) => p.slug === activeSlug) ?? null;
   }, [activeSlug]);
 
   const projectOpen = Boolean(activeProject);

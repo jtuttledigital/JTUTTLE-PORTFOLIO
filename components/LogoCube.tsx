@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import * as THREE from "three";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 type LogoCubeProps = {
   size?: number;
@@ -57,6 +58,7 @@ export function LogoCube({
   const mountRef = useRef<HTMLDivElement>(null);
   const pausedRef = useRef(false);
   const [paused, setPaused] = useState(false);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -161,7 +163,7 @@ export function LogoCube({
     };
 
     renderer.render(scene, camera);
-    rafId = window.requestAnimationFrame(animate);
+    if (!reducedMotion) rafId = window.requestAnimationFrame(animate);
 
     return () => {
       disposed = true;
@@ -183,7 +185,7 @@ export function LogoCube({
         mount.removeChild(renderer.domElement);
       }
     };
-  }, [size, fitPadding, cameraFovDeg, cameraOffsetX, cameraOffsetY]);
+  }, [size, fitPadding, cameraFovDeg, cameraOffsetX, cameraOffsetY, reducedMotion]);
 
   function handleClick(event: MouseEvent<HTMLDivElement>) {
     if (!interactive || !mountRef.current?.querySelector("canvas")) return;

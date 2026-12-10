@@ -201,10 +201,16 @@ body {
   }
 
   .project-tile-card:hover,
+  .project-tile-card:focus-visible,
   .project-tile-card:focus-within {
     transform: translateY(-2px);
     border-color: rgb(115 115 115 / 0.9);
     box-shadow: 0 12px 30px rgb(0 0 0 / 0.32);
+  }
+
+  .project-tile-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 
   .project-tile-video {
@@ -227,6 +233,21 @@ body {
     width: 100%;
     height: auto;
     max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-tile-card:hover,
+  .project-tile-card:focus-visible,
+  .project-tile-card:focus-within {
+    transform: none;
+  }
+
+  .project-tile-card,
+  .project-tile-card *,
+  .project-hero-media {
+    transition: none !important;
+    animation: none !important;
   }
 }
 

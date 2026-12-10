@@ -7,6 +7,8 @@ import type { Project, ProjectMedia, ProjectFact } from "@/lib/projects";
 import { RAIL_X_PADDING_CLASS } from "@/lib/layout";
 import { LayoutGrid } from "./LayoutGrid";
 import { LogoCube } from "./LogoCube";
+import { ProjectProgression } from "./ProjectProgression";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 type ProjectExpandedProps = {
   project: Project;
@@ -84,6 +86,7 @@ export function ProjectExpanded({
   onClose,
   onBack,
 }: ProjectExpandedProps) {
+  const reducedMotion = useReducedMotion();
   const handleClose = onClose ?? onBack ?? (() => {});
 
   // Back-compat: if a project still uses supportingImages, treat them as half-width media.
@@ -121,7 +124,7 @@ export function ProjectExpanded({
             </div>
           </div>
         </LayoutGrid>
-      ) : project.heroVideoWebm || project.heroVideoMp4 ? (
+      ) : (project.heroVideoWebm || project.heroVideoMp4) && !reducedMotion ? (
         <LayoutGrid mdCols={12} pxClassName={RAIL_X_PADDING_CLASS} className="pt-5">
           <div className={["md:col-span-12", centerHero ? "flex justify-center" : ""].join(" ")}>
             <div className={["project-hero-media-wrap", heroClass].join(" ")}>
@@ -276,6 +279,8 @@ export function ProjectExpanded({
               <FactsGrid facts={project.facts} />
             </div>
           ) : null}
+
+          <ProjectProgression slug={project.slug} />
 
           {/* Media stack */}
           {mediaStack.length > 0 ? (

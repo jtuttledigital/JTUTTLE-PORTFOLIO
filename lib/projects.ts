@@ -87,10 +87,10 @@ export const projects: Project[] = [
     title: "Signal",
     subtitle:
       "A continuous visual language for AI presence, attention, and response.",
-    tileImage: "/projects/signal/hero.png",
-    heroImage: "/projects/signal/hero.png",
+    tileImage: "/projects/signal/current.png",
+    heroImage: "/projects/signal/current.png",
     heroWidth: 2880,
-    heroHeight: 1920,
+    heroHeight: 1800,
     preserveImageDetail: true,
     heroMaxWidth: "none",
 
@@ -118,7 +118,7 @@ export const projects: Project[] = [
         height: 1624,
         displayWidth: 375,
         caption:
-          "The same interaction language adapts to a narrow viewport, with typed input and interruption controls.",
+          "Earlier capture: the interaction language adapts to a narrow viewport, with typed input and interruption controls.",
         span: "half",
         aspect: "portrait",
       },
@@ -128,7 +128,7 @@ export const projects: Project[] = [
         height: 2014,
         alt: "Signal motion review surface with controls for interaction states",
         caption:
-          "The system view provides a focused surface for comparing behaviors and refining motion.",
+          "Earlier capture: the system view provides a focused surface for comparing behaviors and refining motion.",
         span: "full",
         aspect: "landscape",
       },
@@ -242,19 +242,21 @@ GOALS
     slug: "brand-designer",
     category: "AI PRODUCT TOOL",
     title: "Brand Designer",
-    subtitle: "AI-assisted system for generating brand identity, assets, and design outputs.",
-    tileImage: "/projects/brand-designer/hero_3000.png",
+    subtitle: "A creative workspace for exploring and applying a coherent brand identity.",
+    tileImage: "/projects/brand-designer/current.png",
 
     // Expanded hero
-    heroImage: "/projects/brand-designer/hero_3000.png",
+    heroImage: "/projects/brand-designer/current.png",
+    heroWidth: 2880,
+    heroHeight: 2000,
+    preserveImageDetail: true,
     heroMaxWidth: "none",
 
     description:
-      "AI-assisted brand system generator that outputs palettes, typography, logos, and exportable brand boards (tokens, CSS vars, Tailwind snippets, PDFs). Built to move from prompt → usable system fast.",
+      "A workspace for shaping type, color, logos, and a campaign board as one identity. Curated choices, explicit creative control, and usable exports keep the designer involved from exploration through handoff.",
 
     links: {
       demo: "https://brand-designer-three.vercel.app",
-      repo: "https://github.com/jtuttledigital/brand-designer",
     },
 
     facts: [
@@ -269,7 +271,7 @@ GOALS
         src: "/projects/brand-designer/type_2400x1350.png",
         alt: "Brand Designer — typography screen",
         caption:
-          "Curated type sets with preview, lock states, and iterative suggestions.",
+          "Earlier version: type exploration with previews, locks, and suggestions.",
         span: "full",
         aspect: "landscape",
       },
@@ -277,21 +279,21 @@ GOALS
         src: "/projects/brand-designer/palette.png",
         alt: "Brand Designer — palette screen",
         caption:
-          "Four-color core palette with optional support color and lockable shuffles.",
+          "Earlier version: palette exploration with lockable shuffles.",
         span: "full",
         aspect: "landscape",
       },
       {
         src: "/projects/brand-designer/logo_2400x1350.png",
         alt: "Brand Designer — logo screen",
-        caption: "Prompt-driven logo generation with iteration and export controls.",
+        caption: "Earlier version: prompt-driven logo exploration and export controls.",
         span: "full",
         aspect: "landscape",
       },
       {
         src: "/projects/brand-designer/preview.png",
         alt: "Brand Designer — board preview",
-        caption: "Live brand board for quick review and handoff.",
+        caption: "Earlier version: a brand board for review and handoff.",
         span: "full",
         aspect: "portrait",
       },
@@ -299,7 +301,7 @@ GOALS
       {
         src: "/projects/brand-designer/zip_2400x1350.png",
         alt: "Brand Designer — token export",
-        caption: "Export pack: tokens, CSS, Tailwind config, logo, and PDF board.",
+        caption: "Earlier version: an export pack for reusable brand assets.",
         span: "full",
         aspect: "landscape",
       },
@@ -333,7 +335,7 @@ These choices prioritize design judgment over novelty.
 —
 
 TECHNICAL NOTES
-• Client-only architecture for predictable interaction and zero hydration ambiguity  
+• Client-side editor state with explicit persistence boundaries
 • Deterministic state with explicit user control and clear persistence boundaries  
 • Real-time brand board preview to surface tradeoffs instantly  
 • Export pipeline produces usable design artifacts (tokens, CSS variables, Tailwind config)

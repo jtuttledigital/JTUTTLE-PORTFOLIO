@@ -4,12 +4,14 @@
 import Image from "next/image";
 import { projects } from "@/lib/projects";
 import { LogoCube } from "@/components/LogoCube";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 type ProjectGridProps = {
   onSelect: (slug: string) => void;
 };
 
 export function ProjectGrid({ onSelect }: ProjectGridProps) {
+  const reducedMotion = useReducedMotion();
   const preferredOrder = ["signal", "brand-designer", "dot-grid", "jt-cube"] as const;
   const orderedProjects = [...projects].sort((a, b) => {
     const aIndex = preferredOrder.indexOf(a.slug as (typeof preferredOrder)[number]);
@@ -26,7 +28,16 @@ export function ProjectGrid({ onSelect }: ProjectGridProps) {
         <article
           key={project.slug}
           className="project-tile-card group rounded-xl border border-neutral-700/90 bg-panel/95 shadow-[0_8px_26px_rgba(0,0,0,0.28)]"
+          role="button"
+          tabIndex={0}
+          aria-label={`View ${project.title} project`}
           onClick={() => onSelect(project.slug)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              onSelect(project.slug);
+            }
+          }}
         >
           <div className="relative aspect-[16/10] bg-black overflow-hidden border-b border-neutral-800/90">
             {project.tileComponent === "LogoCube" ? (
@@ -40,7 +51,7 @@ export function ProjectGrid({ onSelect }: ProjectGridProps) {
                   className="drop-shadow-[0_10px_20px_rgba(0,0,0,0.55)]"
                 />
               </div>
-            ) : project.tileVideoWebm || project.tileVideoMp4 ? (
+            ) : (project.tileVideoWebm || project.tileVideoMp4) && !reducedMotion ? (
               <video
                 autoPlay
                 loop

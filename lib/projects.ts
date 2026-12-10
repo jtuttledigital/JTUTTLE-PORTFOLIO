@@ -467,7 +467,7 @@ WHAT THIS DEMONSTRATES
   category: "PRODUCT SYSTEMS",
   title: "Bing Homepage Motion System",
   subtitle: "Motion and media system supporting interactive homepage experiences at Microsoft.",
-  tileImage: "/projects/bing/tile.jpg",
+  tileImage: "/projects/bing/poster.png",
 
   tileVideoWebm: "/projects/bing/northern-lights-loop.webm",
   tileVideoMp4: "/projects/bing/northern-lights-loop.mp4",
@@ -475,7 +475,7 @@ WHAT THIS DEMONSTRATES
   heroVideoWebm: "/projects/bing/northern-lights-loop.webm",
   heroVideoMp4: "/projects/bing/northern-lights-loop.mp4",
 
-  heroImage: "/projects/bing/tile.jpg",
+  heroImage: "/projects/bing/poster.png",
 
   heroMaxWidth: "md",
 

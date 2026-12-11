@@ -1,7 +1,7 @@
 // app/layout.tsx
 import "./globals.css";
 import type { Metadata } from "next";
-import { Lato, Space_Grotesk } from "next/font/google";
+import { Lato } from "next/font/google";
 import { BottomBar } from "@/components/BottomBar";
 
 const siteUrl = "https://johntuttle.cv";
@@ -9,12 +9,6 @@ const lato = Lato({
   weight: ["300", "400", "700", "900"],
   subsets: ["latin"],
   variable: "--font-sans",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-arrow",
   display: "swap",
 });
 
@@ -26,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s — John Tuttle",
   },
   description:
-    "Product Designer building systems, interfaces, and AI-assisted tools. Seattle, WA.",
+    "Product Designer building systems, interfaces, and AI-assisted tools. Olympia, WA.",
 
   applicationName: "John Tuttle",
   authors: [{ name: "John Tuttle" }],
@@ -45,7 +39,7 @@ export const metadata: Metadata = {
     url: siteUrl,
     title: "John Tuttle — Product Designer",
     description:
-      "Product Designer building systems, interfaces, and AI-assisted tools. Seattle, WA.",
+      "Product Designer building systems, interfaces, and AI-assisted tools. Olympia, WA.",
     siteName: "John Tuttle",
 
     // ✅ Newly added
@@ -63,7 +57,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "John Tuttle — Product Designer",
     description:
-      "Product Designer building systems, interfaces, and AI-assisted tools. Seattle, WA.",
+      "Product Designer building systems, interfaces, and AI-assisted tools. Olympia, WA.",
 
     // ✅ Newly added
     images: ["/og.png"],
@@ -88,15 +82,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${lato.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={lato.variable}>
       <body className="app-content-fill text-neutral-100 antialiased font-sans">
         {/* pb matches BottomBar height so it reveals naturally at page end */}
-        <div className="relative isolate min-h-screen app-content-fill pb-[24rem] md:pb-[14rem]">
-          {/* footer is fixed and behind content */}
-          <BottomBar />
-
+        <div className="relative isolate min-h-screen app-content-fill" style={{ paddingBottom: "var(--portfolio-footer-height, 24rem)" }}>
           {/* content sits above the footer */}
           <div className="relative z-20 w-full min-h-screen app-content-fill">{children}</div>
+          {/* The fixed footer remains behind content visually, but follows it in reading order. */}
+          <BottomBar />
         </div>
       </body>
     </html>

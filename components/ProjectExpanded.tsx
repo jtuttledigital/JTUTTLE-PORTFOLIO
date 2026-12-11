@@ -20,7 +20,7 @@ function MediaCard({ media, preserveImageDetail }: { media: ProjectMedia; preser
   return (
     <figure
       className={[
-        "overflow-hidden rounded-xl border border-neutral-800/90 bg-panel",
+        "isolate overflow-hidden rounded-xl border border-neutral-800/90 bg-panel",
         media.span === "full" ? "md:col-span-2" : "md:col-span-1",
       ].join(" ")}
     >
@@ -32,7 +32,7 @@ function MediaCard({ media, preserveImageDetail }: { media: ProjectMedia; preser
           width={media.width ?? 1600}
           height={media.height ?? 1000}
           unoptimized={preserveImageDetail}
-          className="w-full h-auto object-contain mx-auto"
+          className="mx-auto block h-auto w-full"
           style={media.displayWidth ? { maxWidth: media.displayWidth } : undefined}
           sizes={
             media.span === "full"
@@ -106,9 +106,11 @@ export function ProjectExpanded({
 
   const heroClass = heroWidthClass(project.heroMaxWidth);
   const centerHero = project.slug === "bing";
+  const isSignal = project.slug === "signal";
+  const isBrandDesigner = project.slug === "brand-designer";
 
   return (
-    <main className="w-full">
+    <div className="w-full">
       {/* Hero: prefers component, then video, then image */}
       {project.heroComponent === "LogoCube" ? (
         <LayoutGrid mdCols={12} pxClassName={RAIL_X_PADDING_CLASS} className="pt-5">
@@ -117,6 +119,7 @@ export function ProjectExpanded({
               <div className="flex w-full min-h-[380px] md:min-h-[680px] items-center justify-center rounded-xl border border-neutral-800/90 bg-panel">
                 <LogoCube
                   size={650}
+                  responsive
                   fitPadding={1.18}
                   className="drop-shadow-[0_18px_38px_rgba(0,0,0,0.5)]"
                 />
@@ -166,111 +169,44 @@ export function ProjectExpanded({
                 />
               </div>
             </div>
+            {isSignal || isBrandDesigner ? (
+              <p className="mt-3 text-[12px] leading-relaxed font-mono text-neutral-400">
+                {isSignal ? "Current public demo, shown as a still." : "Current Applied workspace, shown as a still."}
+              </p>
+            ) : null}
           </div>
         </LayoutGrid>
       ) : null}
 
       {/* Shared 3-column grid */}
-      <LayoutGrid mdCols={12} pxClassName={RAIL_X_PADDING_CLASS} className="gap-y-12 py-12 text-sm">
-        {/* Left rail (col 1) */}
-        <aside className="md:col-span-3 md:sticky md:top-[88px] self-start">
-          <div className="mb-2 text-[11px] font-mono tracking-[0.25em] meta-kicker">
-            {project.category}
-          </div>
-          <h1 className="text-[2rem] md:text-[2.3rem] leading-tight font-semibold tracking-tight text-neutral-100">
-            {project.title}
-          </h1>
+      <LayoutGrid mdCols={12} pxClassName={RAIL_X_PADDING_CLASS} className="project-content-grid gap-y-12 py-12 text-sm">
+        {/* Project identity and actions retain the original sticky rail. */}
+        <aside className="project-rail md:col-span-3 md:sticky md:top-[calc(var(--portfolio-header-height,80px)+8px)] self-start min-w-0">
+          <div className="mb-2 text-[11px] font-mono tracking-[0.25em] meta-kicker [overflow-wrap:anywhere]">{project.category}</div>
+          <h1 className="text-[2rem] md:text-[2.3rem] leading-tight font-semibold tracking-tight text-neutral-100 [overflow-wrap:anywhere]">{project.title}</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-neutral-300">{project.subtitle}</p>
-
-          {/* Primary CTAs (left rail) */}
-          {project.links ? (
-            <div className="mt-6 flex flex-col gap-3">
-              {project.links.demo && (
-                <Link
-                  href={project.links.demo}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="cta cta-primary w-full"
-                >
-                  <span>
-                    Live demo
-                  </span>
-                  <span
-                    aria-hidden
-                    className="text-neutral-900/80"
-                  >
-                    →
-                  </span>
-                </Link>
-              )}
-
-              {project.links.repo && (
-                <Link
-                  href={project.links.repo}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="cta cta-secondary w-full"
-                >
-                  <span>
-                    GitHub repo
-                  </span>
-                  <span
-                    aria-hidden
-                    className="text-neutral-500 group-hover:text-accent transition-colors"
-                  >
-                    →
-                  </span>
-                </Link>
-              )}
-
-              {project.links.caseStudy && (
-                <Link
-                  href={project.links.caseStudy}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="cta cta-secondary w-full"
-                >
-                  <span>
-                    Case study
-                  </span>
-                  <span
-                    aria-hidden
-                    className="text-neutral-500 group-hover:text-accent transition-colors"
-                  >
-                    →
-                  </span>
-                </Link>
-              )}
-            </div>
-          ) : null}
-
-          <button
-            type="button"
-            onClick={handleClose}
-            className="group cta-tertiary mt-9 inline-flex items-center gap-2 text-[12px] font-mono tracking-[0.14em] uppercase"
-          >
-            <span className="relative transition-colors duration-200 ease-out hover:text-[#CFFF66] after:absolute after:left-0 after:-bottom-[2px] after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#ADFF2F] after:transition-transform after:duration-200 after:ease-out group-hover:after:scale-x-100">
-              Back to projects
-            </span>
-            <span
-              aria-hidden
-              className="transition-transform duration-200 ease-out group-hover:translate-x-[2px]"
-            >
-              ←
-            </span>
+          <div className="mt-6 flex flex-col gap-3">
+            {project.links?.demo ? <Link href={project.links.demo} target="_blank" rel="noreferrer" className="cta cta-primary w-full"><span>Live demo</span><span aria-hidden>→</span></Link> : null}
+            {project.links?.repo ? <Link href={project.links.repo} target="_blank" rel="noreferrer" className="cta cta-secondary w-full"><span>GitHub repo</span><span aria-hidden>→</span></Link> : null}
+            {project.links?.caseStudy ? <Link href={project.links.caseStudy} target="_blank" rel="noreferrer" className="cta cta-secondary w-full"><span>Case study</span><span aria-hidden>→</span></Link> : null}
+          </div>
+          <button type="button" onClick={handleClose} className="group cta-tertiary mt-9 inline-flex items-center gap-2 text-[12px] font-mono tracking-[0.14em] uppercase">
+            <span className="relative transition-colors duration-200 ease-out hover:text-[var(--accent-hover)] after:absolute after:left-0 after:-bottom-[2px] after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[var(--accent)] after:transition-transform after:duration-200 after:ease-out group-hover:after:scale-x-100">Back to projects</span>
+            <span aria-hidden className="transition-transform duration-200 ease-out group-hover:translate-x-[2px]">←</span>
           </button>
         </aside>
 
         {/* Right stream (cols 2 + 3) */}
-        <section className="md:col-span-9 min-w-0">
+        <section className="project-stream md:col-span-9 min-w-0">
           {/* DESCRIPTION */}
           <div className="mb-10">
-            <div className="text-[11px] font-mono tracking-[0.25em] meta-kicker">
+            <h2 className="text-[11px] font-mono tracking-[0.25em] meta-kicker">
               DESCRIPTION
-            </div>
-            <p className="mt-5 text-[15px] leading-7 text-neutral-200 max-w-[70ch]">
+            </h2>
+            <p className="mt-5 text-[15px] leading-[1.8667] text-neutral-200 max-w-[70ch]">
               {project.description}
             </p>
+            {isSignal ? <p className="mt-4 text-[12px] leading-relaxed text-neutral-400">Public demo: scripted conversation, without a microphone or API key.</p> : null}
           </div>
 
           {/* Facts grid */}
@@ -284,7 +220,7 @@ export function ProjectExpanded({
 
           {/* Media stack */}
           {mediaStack.length > 0 ? (
-            <div className="mt-8 grid gap-7 md:grid-cols-2">
+            <div className="mt-8 grid items-start gap-7 md:grid-cols-2">
               {mediaStack.map((m) => (
                 <MediaCard key={`${m.src}-${m.alt}`} media={m} preserveImageDetail={project.preserveImageDetail} />
               ))}
@@ -294,7 +230,7 @@ export function ProjectExpanded({
           {/* Conclusion / sources block */}
           {project.conclusion ? (
             <div className="mt-10 border-t border-neutral-800 pt-6">
-              <div className="mt-5 space-y-5 text-[15px] leading-7 text-neutral-300">
+              <div className={`mt-5 space-y-5 text-[15px] leading-[1.8667] text-neutral-300 ${isSignal ? "max-w-[70ch]" : ""}`}>
                 {project.conclusion.split("\n").map((line, idx) => {
                   const t = line.trim();
                   if (!t) return null;
@@ -306,12 +242,12 @@ export function ProjectExpanded({
                   const isHeading = /^[A-Z0-9 /&-]{3,}$/.test(t) && t.length <= 32;
                   if (isHeading) {
                     return (
-                      <h4
+                      <h2
                         key={idx}
                         className="text-[11px] font-mono tracking-[0.25em] meta-kicker"
                       >
                         {t}
-                      </h4>
+                      </h2>
                     );
                   }
 
@@ -334,6 +270,6 @@ export function ProjectExpanded({
           ) : null}
         </section>
       </LayoutGrid>
-    </main>
+    </div>
   );
 }

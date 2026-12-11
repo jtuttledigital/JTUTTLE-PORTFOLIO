@@ -23,17 +23,16 @@ export function ProjectGrid({ onSelect }: ProjectGridProps) {
   });
 
   return (
-    <div className="grid md:grid-cols-3 gap-[15px]">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-[15px]">
       {orderedProjects.map((project) => (
-        <article
+        <a
           key={project.slug}
+          id={`project-card-${project.slug}`}
+          href={`/?project=${encodeURIComponent(project.slug)}`}
           className="project-tile-card group rounded-xl border border-neutral-700/90 bg-panel/95 shadow-[0_8px_26px_rgba(0,0,0,0.28)]"
-          role="button"
-          tabIndex={0}
           aria-label={`View ${project.title} project`}
-          onClick={() => onSelect(project.slug)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" || event.key === " ") {
+          onClick={(event) => {
+            if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
               event.preventDefault();
               onSelect(project.slug);
             }
@@ -81,31 +80,31 @@ export function ProjectGrid({ onSelect }: ProjectGridProps) {
             )}
 
             <div className="pointer-events-none absolute inset-0 bg-black/8 transition-opacity duration-200 ease-out group-hover:opacity-70" />
-            <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 bg-[rgba(173,255,47,0.05)]" />
+            <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 bg-[var(--accent-overlay)]" />
           </div>
 
           {/* Text */}
           <div className="flex-1 px-6 py-6 flex flex-col justify-between gap-5">
             <div>
-              <div className="mb-3 text-[11px] font-mono tracking-[0.23em] text-neutral-500 uppercase">
+              <div className="mb-3 text-[11px] font-mono tracking-[0.23em] text-neutral-400 uppercase">
                 {project.category}
               </div>
               <h3 className="text-[17px] leading-tight font-semibold text-neutral-100">
                 {project.title}
               </h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-neutral-300 min-h-[2.7rem]">
+              <p className="mt-2 text-[13px] leading-relaxed text-neutral-300">
                 {project.subtitle}
               </p>
             </div>
 
-            <div className="cta-tertiary mt-6 inline-flex items-center gap-2 text-[12px] font-mono tracking-[0.14em] uppercase">
-              <span className="relative transition-colors duration-200 ease-out hover:text-[#CFFF66] after:absolute after:left-0 after:-bottom-[2px] after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#ADFF2F] after:transition-transform after:duration-200 after:ease-out group-hover:after:scale-x-100">
+            <div className="cta-tertiary inline-flex items-center gap-2 text-[12px] font-mono tracking-[0.14em] uppercase">
+              <span className="relative transition-colors duration-200 ease-out hover:text-[var(--accent-hover)] after:absolute after:left-0 after:-bottom-[2px] after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[var(--accent)] after:transition-transform after:duration-200 after:ease-out group-hover:after:scale-x-100">
                 View project
               </span>
               <span aria-hidden className="transition-transform duration-200 ease-out group-hover:translate-x-[2px]">→</span>
             </div>
           </div>
-        </article>
+        </a>
       ))}
     </div>
   );

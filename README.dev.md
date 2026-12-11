@@ -9,7 +9,7 @@ The goal is a clean, minimal starting point inspired by modern case-study layout
 ## Product Behaviors (Locked)
 
 ### Sticky Header (Global)
-- Header is `position: sticky` at the top.
+- Header is fixed at the top.
 - Header height is a constant (currently `h-20` / 80px).
 - Header shows a Close control ONLY when a project is expanded.
 
@@ -22,21 +22,13 @@ When a project is opened:
 - Close returns to the grid.
 
 ### Expanded Project View Layout
-1) **Hero (full-bleed)**
-   - Full-width image under the header.
+1) **Project introduction**
+   - Title, purpose, role, and available actions under the header.
+2) **Hero (full-bleed)**
+   - Full-width image or motion beneath the introduction.
    - Scrolls normally.
-2) **Content section (3-column grid)**
-   - Left rail = tile description/meta (sticky)
-   - Right stream = long-form detail content (scrolls)
-   - Right stream may contain nested sub-grids/columns.
-
-### Sticky Rail Rules
-- The left rail becomes sticky after the hero scrolls away.
-- Use `position: sticky` with a top offset that accounts for the sticky header:
-  - `top = headerHeight + spacing`
-- Avoid `overflow: hidden/auto` on sticky ancestors, which breaks sticky behavior.
-
----
+3) **Content section (3-column grid)**
+   - Long-form detail content aligns to the right-hand rails and may contain nested sub-grids.
 
 ## State Model (Locked)
 
@@ -45,14 +37,14 @@ State lives in `app/page.tsx`:
 - `activeSlug: string | null`
   - `null` => project grid shown
   - `string` => expanded project view shown
+  - The `?project=<slug>` URL selects a project; browser history and return focus/scroll are synchronized with the grid.
 
 Header receives:
-- `overlayOpen` = Boolean(activeSlug)
-- `onCloseOverlay` = () => setActiveSlug(null)
+- `projectOpen` = Boolean(activeSlug)
+- `onCloseProject` returns to the grid
 
 ProjectGrid receives:
-- `activeSlug`
-- `onSelect(slug | null)`
+- `onSelect(slug)`
 
 ---
 
@@ -68,8 +60,8 @@ ProjectGrid receives:
 - Avoid hard-coded px except for border hairlines and rare micro-tuning.
 
 ### Typography
-- Primary: Inter
-- Mono: JetBrains Mono
+- Primary: Lato
+- Mono: the system monospace stack. Do not reintroduce excluded font families from older documentation.
 
 ### Colors (Tokens)
 - Use Tailwind tokens (`ink`, `paper`, `accent`, etc) from `tailwind.config.js`.
@@ -86,23 +78,15 @@ ProjectGrid receives:
 
 - `Header` — sticky top chrome, shows close when project expanded
 - `ProjectGrid` — 3-up tile grid (hidden when a project is expanded)
-- `ProjectExpanded` — expanded project view (hero + sticky left rail + right stream)
+- `ProjectExpanded` — expanded project view (introduction, hero, and content stream)
 - `LayoutGrid` — shared 3-column layout grid
 
 ---
 
 ## Implementation Notes
 
-### Sticky Rail Gotcha
-Sticky will not work if any ancestor has:
-- `overflow: hidden`
-- `overflow: auto`
-- `overflow: scroll`
-
-Keep ancestors overflow-visible.
-
 ### Scroll-into-view
-When opening a project, scroll the expanded section into view for clarity.
+Opening a project starts at the top; returning to the grid restores its previous position and card focus where available.
 
 ---
 

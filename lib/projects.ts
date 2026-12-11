@@ -95,7 +95,7 @@ export const projects: Project[] = [
     heroMaxWidth: "none",
 
     description:
-      "Signal explores how an AI assistant can communicate through one continuous visual form. Shared geometry, timing, and motion rules connect presence, attention, listening, reasoning, response, and completion. The interactive demo uses scripted conversation scenarios to make those behaviors available for review.",
+      "Signal explores how an AI assistant can communicate its state through one continuous visual form. The current demo pairs a quiet presence with typed conversation; the earlier captures below show the responding state and the controls used to study motion.",
 
     links: {
       demo: "https://signal-jet-omega.vercel.app/",
@@ -118,7 +118,7 @@ export const projects: Project[] = [
         height: 1624,
         displayWidth: 375,
         caption:
-          "Earlier capture: the interaction language adapts to a narrow viewport, with typed input and interruption controls.",
+          "Earlier mobile capture: the responding trace sits above the typed conversation and interruption control, keeping the state visible during an exchange.",
         span: "half",
         aspect: "portrait",
       },
@@ -128,24 +128,15 @@ export const projects: Project[] = [
         height: 2014,
         alt: "Signal motion review surface with controls for interaction states",
         caption:
-          "Earlier capture: the system view provides a focused surface for comparing behaviors and refining motion.",
+          "Earlier system capture: state controls and oscillator settings put the reasoning trace beside the parameters used to refine it.",
         span: "full",
         aspect: "landscape",
       },
     ],
 
     conclusion: `
-DESIGN QUESTION
-How can an AI assistant communicate what it is doing through a visual form that stays recognizable as the interaction changes?
-
-VISUAL LANGUAGE
-Each behavior shares the same underlying geometry. Timing, trajectory, and persistence give attention, reasoning, response, and completion distinct expressions while preserving continuity.
-
-INTERACTION
-Scripted scenarios make waiting, interruption, and recovery repeatable. Responsive sizing and reduced-motion support help the experience adapt to different viewing conditions.
-
 IMPLEMENTATION
-The Canvas renderer is separate from the interaction controller. Observable events drive the visual behavior, and a dedicated system view supports comparison and refinement. I directed the visual language and interaction design, using AI-assisted development to build and iterate on the prototype.
+The Canvas renderer is separate from the interaction controller, allowing observable events to drive the visual behavior. I directed the visual language and interaction design, using AI-assisted development to build and iterate on the prototype.
 `.trim(),
   },
 
@@ -253,7 +244,7 @@ GOALS
     heroMaxWidth: "none",
 
     description:
-      "A workspace for shaping type, color, logos, and a campaign board as one identity. Curated choices, explicit creative control, and usable exports keep the designer involved from exploration through handoff.",
+      "A workspace for shaping type, color, logos, and a campaign board as one identity. Curated starting points and explicit apply decisions keep the designer involved from exploration through handoff.",
 
     links: {
       demo: "https://brand-designer-three.vercel.app",
@@ -267,6 +258,24 @@ GOALS
     ],
 
     supportingMedia: [
+      {
+        src: "/projects/brand-designer/board-current.png",
+        alt: "Current Brand Designer campaign board showing the default type, palette, headline, and call to action",
+        width: 1440,
+        height: 900,
+        caption: "Current default board: type, palette, and editable campaign copy are composed together. The artwork area is empty in this capture.",
+        span: "full",
+        aspect: "landscape",
+      },
+      {
+        src: "/projects/brand-designer/handoff-current.png",
+        alt: "Current Brand Designer campaign board shown in its export layout",
+        width: 1800,
+        height: 1158,
+        caption: "Current handoff layout, captured in the browser: the campaign composition, palette, and type choices. The export ZIP includes a PDF, JSON, CSS, and a Tailwind snippet.",
+        span: "full",
+        aspect: "landscape",
+      },
       {
         src: "/projects/brand-designer/type_2400x1350.png",
         alt: "Brand Designer — typography screen",
@@ -308,46 +317,14 @@ GOALS
     ],
 
     conclusion: `
-OVERVIEW
-Brand Designer was built as an interactive design system rather than a one-shot generator. The project explores how AI can support early-stage brand decisions while keeping designers in control of constraints, intent, and outcomes.
-
-Instead of optimizing for automation, the tool emphasizes visibility, iteration, and system coherence.
-
-—
-
 DESIGN APPROACH
-• Treat brand identity as a connected system (type, color, logo), not isolated outputs  
-• Use opinionated defaults and curated starting points to reduce noise  
-• Make every control reversible, inspectable, and intentionally optional  
+I designed Brand Designer as an interactive system rather than a one-shot generator. Curated type and palette choices, locks, and explicit apply decisions give the designer room to explore while keeping control over the resulting identity.
 
-AI suggestions are framed as guidance — never overrides.
+HANDOFF
+The current default workspace exported a ZIP containing a PDF board, brand JSON, CSS variables, and a Tailwind snippet. The board above shows the export layout captured in the browser; the earlier export capture documents a previous version.
 
-—
-
-KEY DECISIONS
-• Typography balances curated sets with exploratory suggestions instead of pure randomness  
-• Palette colors influence logo generation only when explicitly enabled  
-• Monochrome and minimal logo treatments are preserved by default  
-• Iteration refines prior results rather than regenerating from scratch  
-
-These choices prioritize design judgment over novelty.
-
-—
-
-TECHNICAL NOTES
-• Client-side editor state with explicit persistence boundaries
-• Deterministic state with explicit user control and clear persistence boundaries  
-• Real-time brand board preview to surface tradeoffs instantly  
-• Export pipeline produces usable design artifacts (tokens, CSS variables, Tailwind config)
-
-The system is intentionally lightweight and transparent.
-
-—
-
-REFLECTION
-Brand Designer functions both as a usable tool and as a case study in AI-assisted creative systems. It reflects my approach to product design: clear constraints, thoughtful defaults, and interfaces that encourage exploration without sacrificing control.
-
-This project is less about generating brands — and more about designing the systems that support good decisions.
+VALIDATION
+The public workspace can be explored with its default content. Provider generation was checked with fixtures; live image-generation quality remains unverified.
 `.trim(),
   },
 

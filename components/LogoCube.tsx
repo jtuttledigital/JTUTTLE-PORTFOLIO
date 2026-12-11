@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
@@ -11,6 +11,7 @@ type LogoCubeProps = {
   cameraOffsetX?: number;
   cameraOffsetY?: number;
   interactive?: boolean;
+  responsive?: boolean;
   className?: string;
 };
 
@@ -53,6 +54,7 @@ export function LogoCube({
   cameraOffsetX = 0,
   cameraOffsetY = 0,
   interactive = true,
+  responsive = false,
   className,
 }: LogoCubeProps) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -71,10 +73,14 @@ export function LogoCube({
       if (!context) throw new Error("WebGL is unavailable");
       renderer = new THREE.WebGLRenderer({ canvas, context, antialias: true, alpha: true });
     } catch {
+      const button = mount.closest("button");
+      if (button) button.disabled = true;
       const fallback = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       fallback.setAttribute("viewBox", "0 0 82.48 82.48");
       fallback.setAttribute("width", String(size));
       fallback.setAttribute("height", String(size));
+      fallback.style.width = "100%";
+      fallback.style.height = "100%";
       fallback.setAttribute("aria-hidden", "true");
       const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
       path.setAttribute("d", LOGO_PATH);
@@ -84,8 +90,12 @@ export function LogoCube({
       mount.title = "John Tuttle";
       return () => fallback.remove();
     }
+    const button = mount.closest("button");
+    if (button) button.disabled = false;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(size, size);
+    renderer.domElement.style.width = "100%";
+    renderer.domElement.style.height = "100%";
     renderer.setClearColor(0x000000, 0);
     mount.appendChild(renderer.domElement);
 
@@ -187,21 +197,26 @@ export function LogoCube({
     };
   }, [size, fitPadding, cameraFovDeg, cameraOffsetX, cameraOffsetY, reducedMotion]);
 
-  function handleClick(event: MouseEvent<HTMLDivElement>) {
+  function handleClick() {
     if (!interactive || !mountRef.current?.querySelector("canvas")) return;
-    event.stopPropagation();
     pausedRef.current = !pausedRef.current;
     setPaused(pausedRef.current);
   }
 
+  const cube = <div ref={mountRef} style={{ width: responsive ? "100%" : size, height: responsive ? "auto" : size, aspectRatio: responsive ? "1" : undefined, flexShrink: 0 }} />;
+  if (!interactive || reducedMotion) return <div className={className} aria-hidden="true" style={responsive ? { width: `min(100%, ${size}px)` } : undefined}>{cube}</div>;
+
   return (
-    <div
-      ref={mountRef}
-      onClick={interactive ? handleClick : undefined}
-      title={interactive ? (paused ? "Click to resume" : "Click to pause") : undefined}
-      className={className}
-      style={{ width: size, height: size, cursor: interactive ? "pointer" : "inherit", flexShrink: 0 }}
-    />
+    <button
+      type="button"
+      onClick={handleClick}
+      aria-label={paused ? "Resume logo animation" : "Pause logo animation"}
+      title={paused ? "Resume logo animation" : "Pause logo animation"}
+      className={`${className ?? ""} cursor-pointer disabled:cursor-default rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]`}
+      style={responsive ? { width: `min(100%, ${size}px)` } : undefined}
+    >
+      {cube}
+    </button>
   );
 }
 

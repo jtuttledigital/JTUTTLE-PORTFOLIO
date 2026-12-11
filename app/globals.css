@@ -1,41 +1,62 @@
 @import "tailwindcss";
 
-/* ------------------------------------------------------------------
-   DESIGN TOKENS (PRIMARY SOURCE OF TRUTH)
-   ------------------------------------------------------------------
-   Foundation tokens aligned to Obsidian Craft direction.
-
-   - Tailwind color aliases should stay in sync with these CSS variables.
-   - Accent is intentionally sparse and should be used on metadata,
-     emphasis, and interaction cues only.
-
-   Preferred usage:
-     - Text links → `.link`
-     - Surfaces/text defaults → token variables
-     - Metadata labels → `.meta-kicker`
-------------------------------------------------------------------- */
+/* Palette roles live here so components and Tailwind utilities share them. */
+@theme inline {
+  --color-ink: var(--surface-base);
+  --color-panel: var(--surface-panel);
+  --color-elevate: var(--surface-raised);
+  --color-paper: var(--text-primary);
+  --color-mute: var(--text-secondary);
+  --color-accent: var(--accent);
+}
 
 :root {
   color-scheme: dark;
-  --bottombar-height: 140px; /* match BottomBar actual height */
-  --app-content-fill: #1f1f1f;
+  --surface-base: #0e0e0e;
+  --surface-canvas: #1f1f1f;
+  /* The card interiors previously showed the canvas through an unused utility. */
+  --surface-panel: var(--surface-canvas);
+  --surface-chrome: #131313;
+  --surface-raised: #1c1b1b;
+  --app-content-fill: var(--surface-canvas);
 
-  --bg-900: #0e0e0e;
-  --bg-800: #131313;
-  --bg-700: #1c1b1b;
   --text-primary: #ffffff;
   --text-secondary: #a1a1a1;
+  --text-muted: #8f8f8f;
+  --text-control: #e5e5e5;
+  --text-control-hover: #f5f5f5;
+  --text-control-muted: #a3a3a3;
+  --text-on-accent: #111111;
+  --border-control: #3f3f46;
+  --border-card-hover: rgb(115 115 115 / 0.9);
 
   --accent: #adff2f;
   --accent-hover: #c6ff69;
   --accent-soft: #bde76a;
-  --accent-bg: rgba(173, 255, 47, 0.14);
-  --accent-underline: rgba(173, 255, 47, 0.9);
+  --accent-bg: color-mix(in srgb, var(--accent) 14%, transparent);
+  --accent-link-bg: color-mix(in srgb, var(--accent) 10%, transparent);
+  --accent-overlay: color-mix(in srgb, var(--accent) 5%, transparent);
+  --accent-border: color-mix(in srgb, var(--accent) 60%, transparent);
+  --accent-border-soft: color-mix(in srgb, var(--accent) 45%, transparent);
+  --accent-underline: color-mix(in srgb, var(--accent) 90%, transparent);
 }
 
 body {
-  background-color: var(--bg-900);
+  background-color: var(--surface-base);
   color: var(--text-primary);
+}
+
+/* Preserve the usual grid until enlarged type no longer fits its tracks. */
+.portfolio-header, .portfolio-main { container-type: inline-size; }
+@container (min-width: 25em) {
+  .header-identity-copy { display: flex; align-items: center; gap: 1rem; }
+}
+@container (max-width: 40em) {
+  .header-mobile { display: block; }
+  .header-desktop { display: none; }
+  .project-content-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-rail, .project-stream { grid-column: auto / span 1; }
+  .project-rail { position: static; }
 }
 
 @layer components {
@@ -48,7 +69,7 @@ body {
   }
 
   .meta-kicker {
-    color: #8f8f8f;
+    color: var(--text-muted);
   }
 
   .cta {
@@ -58,7 +79,7 @@ body {
     gap: 0.5rem;
     border-radius: 0.75rem;
     padding: 1rem 1.25rem;
-    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: var(--font-mono);
     font-size: 0.8125rem;
     font-weight: 500;
     letter-spacing: 0.12em;
@@ -74,7 +95,7 @@ body {
   .cta-primary {
     border: 1px solid var(--accent);
     background-color: var(--accent);
-    color: #111111;
+    color: var(--text-on-accent);
   }
 
   .cta-primary:hover,
@@ -83,20 +104,31 @@ body {
     transform: translateY(-1px);
   }
 
+  .cta:focus-visible,
+  .cta-tertiary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .cta:active,
+  .project-tile-card:active {
+    transform: translateY(1px);
+  }
+
   .cta-secondary {
-    border: 1px solid #3f3f46;
-    background-color: #1c1b1b;
-    color: #e5e5e5;
+    border: 1px solid var(--border-control);
+    background-color: var(--surface-raised);
+    color: var(--text-control);
   }
 
   .cta-secondary:hover,
   .cta-secondary:focus-visible {
-    border-color: rgba(173, 255, 47, 0.6);
-    color: #f5f5f5;
+    border-color: var(--accent-border);
+    color: var(--text-control-hover);
   }
 
   .cta-tertiary {
-    color: #a3a3a3;
+    color: var(--text-control-muted);
     text-decoration: none;
     transition:
       color 200ms ease-out,
@@ -105,12 +137,13 @@ body {
 
   .cta-tertiary:hover,
   .cta-tertiary:focus-visible {
-    color: #e5e5e5;
+    color: var(--text-control);
   }
 
   .link {
     position: relative;
     display: inline-flex;
+    max-width: 100%;
     align-items: baseline;
     gap: 0.25rem;
 
@@ -148,16 +181,9 @@ body {
 
   .link .link-arrow {
     color: var(--accent);
-    font-size: 0.75em;
-    line-height: 1;
-    font-family:
-      var(--font-arrow),
-      "Space Grotesk",
-      "Segoe UI Symbol",
-      "Apple Symbols",
-      "Noto Sans Symbols 2",
-      "Arial Unicode MS",
-      sans-serif;
+    width: 0.75em;
+    height: 0.75em;
+    flex: none;
 
     transform: translateY(-0.05em) translateX(0);
     transition: transform 180ms ease-out;
@@ -167,7 +193,7 @@ body {
   .link:hover,
   .link:focus-visible {
     color: var(--accent);
-    background-color: rgba(173, 255, 47, 0.1);
+    background-color: var(--accent-link-bg);
   }
 
   .link:hover::before,
@@ -194,6 +220,8 @@ body {
     display: flex;
     flex-direction: column;
     cursor: pointer;
+    text-decoration: none;
+    color: inherit;
     transition:
       transform 200ms ease-out,
       border-color 200ms ease-out,
@@ -204,7 +232,7 @@ body {
   .project-tile-card:focus-visible,
   .project-tile-card:focus-within {
     transform: translateY(-2px);
-    border-color: rgb(115 115 115 / 0.9);
+    border-color: var(--border-card-hover);
     box-shadow: 0 12px 30px rgb(0 0 0 / 0.32);
   }
 
@@ -245,10 +273,24 @@ body {
 
   .project-tile-card,
   .project-tile-card *,
-  .project-hero-media {
+  .project-hero-media,
+  .cta,
+  .cta-tertiary,
+  .link,
+  .link * {
     transition: none !important;
     animation: none !important;
   }
+
+  .cta-primary:hover,
+  .cta-primary:focus-visible,
+  .cta:active,
+  .project-tile-card:active { transform: none; }
+}
+
+/* Let the complete rail scroll when a short viewport cannot contain it. */
+@media (max-height: 44rem) {
+  .project-rail { position: static; }
 }
 
 

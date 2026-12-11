@@ -12,6 +12,7 @@
 
 # testing
 /coverage
+/.portfolio-review-local/
 
 # next.js
 /.next/

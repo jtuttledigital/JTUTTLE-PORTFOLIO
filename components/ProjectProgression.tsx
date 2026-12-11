@@ -4,15 +4,15 @@ const progression: Record<string, ProgressStep[]> = {
   signal: [
     {
       title: "A continuous form",
-      description: "The first studies built one evolving trace from shared geometry, timing, and persistence. Attention and resolution could feel distinct while retaining the same visual identity.",
+      description: "Early studies used shared geometry, timing, and persistence to give each interaction state a distinct expression while retaining one visual identity.",
     },
     {
       title: "From motion to a system",
-      description: "Observable interaction events were separated from expression and rendering. The Lab makes behaviors and controlled expression studies available for comparison and refinement.",
+      description: "Interaction events were separated from expression and rendering. The earlier system capture shows the controls used to compare and tune behaviors.",
     },
     {
       title: "Conversation and recovery",
-      description: "The current public prototype uses scripted replies to make interruption and retry repeatable without an account, microphone, or API key. A local voice adapter is implemented and tested with simulated media and provider events; real microphone and speaker validation remains open.",
+      description: "The current public demo uses scripted replies to make interruption and retry repeatable. A local voice adapter has been tested with simulated media and provider events; real microphone and speaker validation remains open.",
     },
   ],
   "brand-designer": [
@@ -43,9 +43,9 @@ export function ProjectProgression({ slug }: { slug: string }) {
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         {steps.map((step, index) => (
           <div key={step.title}>
-            <span className="text-[11px] font-mono text-neutral-500">0{index + 1}</span>
+            <span className="text-[11px] font-mono text-neutral-400">0{index + 1}</span>
             <h3 className="mt-2 text-[15px] font-semibold text-neutral-100">{step.title}</h3>
-            <p className="mt-2 text-[14px] leading-6 text-neutral-300">{step.description}</p>
+            <p className={`mt-2 text-[14px] leading-[1.7143] text-neutral-300 ${slug === "signal" ? "max-w-[70ch]" : ""}`}>{step.description}</p>
           </div>
         ))}
       </div>

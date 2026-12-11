@@ -2,6 +2,8 @@
 **Architecture, layout rules, and guardrails for future development**  
 *(Internal reference used by VS Code AI, ChatGPT, and Codex agents)*
 
+> Historical prototype notes: the current application uses in-page project views with URL-backed selection, not the modal described below. For the current layout and typography, see the root `README.dev.md` and the implementation.
+
 ---
 
 ## 🚩 Purpose of This Document

@@ -216,6 +216,7 @@ body {
   /* Single source of truth for project media sizing behavior. */
   .project-tile-card {
     position: relative;
+    isolation: isolate;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -239,6 +240,20 @@ body {
   .project-tile-card:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
+  }
+
+  .project-tile-hover {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  .project-tile-hover canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 
   .project-tile-video {

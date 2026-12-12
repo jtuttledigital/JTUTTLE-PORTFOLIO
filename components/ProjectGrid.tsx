@@ -5,6 +5,7 @@ import Image from "next/image";
 import { projects } from "@/lib/projects";
 import { LogoCube } from "@/components/LogoCube";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { ProjectTileHover } from "@/components/ProjectTileHover";
 
 type ProjectGridProps = {
   onSelect: (slug: string) => void;
@@ -80,11 +81,12 @@ export function ProjectGrid({ onSelect }: ProjectGridProps) {
             )}
 
             <div className="pointer-events-none absolute inset-0 bg-black/8 transition-opacity duration-200 ease-out group-hover:opacity-70" />
-            <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-200 ease-out group-hover:opacity-100 bg-[var(--accent-overlay)]" />
           </div>
 
+          <ProjectTileHover />
+
           {/* Text */}
-          <div className="flex-1 px-6 py-6 flex flex-col justify-between gap-5">
+          <div className="relative z-[2] flex-1 px-6 py-6 flex flex-col justify-between gap-5">
             <div>
               <div className="mb-3 text-[11px] font-mono tracking-[0.23em] text-neutral-400 uppercase">
                 {project.category}

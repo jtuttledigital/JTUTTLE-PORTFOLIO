@@ -8,6 +8,9 @@ header,footer,#dock,#trail,.brand{display:flex;align-items:center;gap:10px}heade
 
 #alert{flex-shrink:0}small,#scale,#trail{font:11px monospace;letter-spacing:1px;text-transform:uppercase;color:#435f7b}.glass{background:linear-gradient(120deg,#ffffffce,#ffffff75);box-shadow:0 8px 28px #214b8312,inset 0 0 0 1px #fff9;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-radius:25px}
 #dock{padding:4px;gap:0}#dock button{font-size:19px;width:39px}#scale{text-align:center;width:56px}#alert{padding:0 17px;font-size:13px;height:40px}i{display:inline-block;width:7px;height:7px;background:#dc640a;border-radius:50%;margin-right:8px}#tip{position:fixed;width:222px;padding:17px;pointer-events:none;border-radius:18px}h2{font-size:19px;font-weight:500;letter-spacing:-.6px;margin:9px 0 4px}p{margin:4px 0 12px;color:#39536f;line-height:1.45}#tip small{font-size:10px}#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(4vh + 12px);color:#374f6b;font-size:13px;text-align:center;pointer-events:none;text-shadow:0 0 5px white}#trail{gap:0;margin-left:12px;letter-spacing:0}#trail button{padding:0 7px}#back{padding:0 15px}#panel{position:fixed;top:14vh;left:3vw;padding:18px;max-width:260px}#panel p{margin-bottom:2px}#panel button{display:block;text-align:left;padding-left:0;font-size:13px}#panel button:hover{text-decoration:underline}#tip{z-index:4}
+#tip button{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;background:transparent;touch-action:manipulation}
+#tip button:active{background:#ffffff38}
+@media(pointer:coarse){#panel button{min-height:44px;touch-action:manipulation}}
 @media(max-width:860px){#hint{bottom:calc(4vh + 59px);width:95%;font-size:12px}#trail{position:fixed;top:calc(4vh + 45px);left:2vw}#panel{top:calc(4vh + 88px);padding:10px 14px}#panel h2{font-size:16px;margin:3px 0}#panel button{display:inline-block;min-height:28px;font-size:12px}#panel p{font-size:12px}footer small{font-size:9px}#dock button{width:34px;padding:0}#scale{width:46px}}
 #trail{white-space:nowrap;pointer-events:auto;overflow-x:auto;max-width:calc(94vw - 435px)}
 #panel{max-height:69vh;overflow:auto}
@@ -32,10 +35,10 @@ header,footer,#dock,#trail,.brand{display:flex;align-items:center;gap:10px}heade
 <path fill="#7FBA00" d="M178.1 591.7C84.1 459.4 151 272.9 321.2 271 415.7 269.9 520 345.9 586 443C512 356.3 418.6 295.2 332.5 297 180.1 300.2 105.8 463.3 178.8 583.5C192.6 614.6 230 650.7 291.2 650.7 387.5 650.7 626.4 534.8 558.8 444.5L566.1 451.2C645.8 542.1 398.8 667.7 298.4 667.7 235 667.7 194.7 624.7 178.1 591.7Z"/>
 <path fill="#00A4EF" d="M179.2 578.5C119.2 465.7 197.9 316.8 339.5 313 420.4 310.8 507 362.7 586 443C499 373.1 423.3 336.1 350.8 339 227 344.1 140.9 469.6 179.9 570.3C189.3 598.3 222 623.3 279.6 623.3 369.2 623.3 595.2 522.9 546.9 433.8L554.2 440.5C614.6 530.2 380.5 640.3 286.8 640.3 227 640.3 191.4 608.4 179.2 578.5Z"/>
 <path fill="#FFB900" d="M180.3 565.2C154.2 472.1 244.9 360.8 357.7 355 425.1 351.7 494 379.6 586 443C486 390 428 377 369 381 274 388 176 476 181 557C186 582 214 596 268 596 351 596 564 511 535 423L542.4 429.7C583.4 518.4 362.3 613 275.2 613 219 613 188.1 592.1 180.3 565.2Z"/>
-</svg><span class="lockup"><span>Field</span></span><div id=trail></div></div><button class=glass id=alert><i></i>Review unusual sign-in ↗</button></header><div id="context">Independent cybersecurity prototype</div>
+</svg><span class="lockup"><span>Field</span></span><div id=trail></div></div><button class=glass id=alert><i></i>Review unusual sign-in</button></header><div id="context">Independent cybersecurity prototype</div>
 <div class=glass id=panel hidden></div><div id=tip class=glass hidden></div>
 <div id=hint></div>
-<footer><button id=back class=glass>← Back</button><small id=tag>Synthetic data</small><div id=dock class=glass><button id=minus aria-label="Zoom out">−</button><button id=scale title="Reset view" style="font:12px monospace;width:61px">1.0×</button><button id=plus aria-label="Zoom in">+</button><button id=pause aria-label="Pause motion">Ⅱ</button></div></footer>
+<footer><button id=back class=glass>Back</button><small id=tag>Synthetic data</small><div id=dock class=glass><button id=minus aria-label="Zoom out">−</button><button id=scale title="Reset view" style="font:12px monospace;width:61px">1.0×</button><button id=plus aria-label="Zoom in">+</button><button id=pause aria-label="Pause motion">Ⅱ</button></div></footer>
 <script>
 const $=q=>document.querySelector(q),c=$('canvas'),g=c.getContext('2d'),step=1
 const fieldNodes=[],tau=Math.PI*2,root=node(null,'Organization','6 teams · 36 people · 73 devices')
@@ -75,7 +78,7 @@ function details(n){
 }
 function preview(n){
  const action=['','department','profile','device','event'][n.depth]
- return '<small>'+(flagged(n)?'<i></i>':'')+kind[n.depth]+'</small><h2>'+n.name+'</h2><p>'+details(n)+'</p><small>'+(pinned?'Tap again':'Click')+' to open '+action+' ↗</small>'
+ return '<small>'+(flagged(n)?'<i></i>':'')+kind[n.depth]+'</small><h2>'+n.name+'</h2><p>'+details(n)+'</p><small>'+(pinned?'Tap card':'Click')+' to open '+action+'</small>' + (pinned?'<button type="button" aria-label="Open '+action+'"></button>':'')
 }
 function lineage(n){let path=[];while(n){path.unshift(n);n=n.parent}return path}
 let seed=12,rand=()=> (seed=seed*16807%2147483647)/2147483647
@@ -85,6 +88,15 @@ let w,h,r,t=0,angle=0,paused=reduce,level=root,stack=[],scale=1,goal=1,x=0,y=0,t
 const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),close=()=>scale>=1.6||level!==root
 let proximity=null,lightTime=0,settling=false
 const lit=new Set()
+// WebKit can retarget the canvas tap to a newly opened card under the finger.
+let pressedCard=null
+tip.onpointerdown=e=>{pressedCard=e.target}
+tip.onpointercancel=()=>{pressedCard=null}
+tip.onclick=e=>{
+ const activate=e.detail===0||pressedCard===e.target
+ pressedCard=null
+ if(activate&&pinned&&hit&&!transition)enter(hit.n)
+}
 function clear(){proximity=null;follow=false;mouse=hit=null;tip.hidden=true;pinned=false;dirty=true;c.style.cursor='grab'}
 function bounds(){let b=r*(goal-1)*1.13;tx=clamp(tx,-b,b);ty=clamp(ty,-b,b)}
 // Release velocity in CSS pixels/ms. Direct manipulation stays under the pointer.
@@ -141,7 +153,7 @@ function focusAlert(){stopGlide()
  while(stack.length)back()
  clear();transition=null;draw();goal=2.6;follow=true;track()
  panel.hidden=false
- panel.innerHTML='<small><i></i>Unusual sign-in</small><h2>Finance</h2><p>A new device opened 18 files in 34 seconds. Follow the amber particles to see whose account was used.</p><button onclick="enter(finance)">Inspect Finance ↗</button><button onclick="frame();ui()">Dismiss</button>'
+ panel.innerHTML='<small><i></i>Unusual sign-in</small><h2>Finance</h2><p>A new device opened 18 files in 34 seconds. Follow the amber particles to see whose account was used.</p><button onclick="enter(finance)">Inspect Finance</button><button onclick="frame();ui()">Dismiss</button>'
 }
 function track(){tx=-alertX*r*goal;ty=-alertY*r*goal;bounds()}
 function enter(n){
@@ -156,7 +168,7 @@ function ui(){
  $('#back').hidden=level===root;$('#tag').hidden=level!==root
  $('#context').hidden=level!==root
  panel.hidden=level===root
- panel.innerHTML='<small>'+kind[level.depth]+'</small><h2>'+level.name+'</h2><p>'+details(level)+'</p>'+level.children.map(n=>'<button onclick="enter(fieldNodes['+n.id+'])">'+(flagged(n)?'<i></i>':'')+n.name+' ↗</button>').join('')
+ panel.innerHTML='<small>'+kind[level.depth]+'</small><h2>'+level.name+'</h2><p>'+details(level)+'</p>'+level.children.map(n=>'<button onclick="enter(fieldNodes['+n.id+'])">'+(flagged(n)?'<i></i>':'')+n.name+'</button>').join('')
  $('#pause').textContent=paused?'▶':'Ⅱ';$('#pause').setAttribute('aria-label',paused?'Resume motion':'Pause motion')
  dirty=true
 }
@@ -186,7 +198,7 @@ c.onpointermove=e=>{
  pointers.set(e.pointerId,e)
  if(pointers.size===2){let [a,b]=[...pointers.values()],v=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(gap)zoom(goal*v/gap,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2);gap=v;return}
  let dx=X-drag.x,dy=Y-drag.y
- if(drag.moved||Math.hypot(dx,dy)>4){
+ if(drag.moved||Math.hypot(dx,dy)>(e.pointerType==="touch"?10:4)){
    const dt=Math.max(6,e.timeStamp-sampleTime),blend=1-Math.exp(-dt/32)
    sampleTime=e.timeStamp
    if(!reduce&&!paused){
@@ -213,9 +225,10 @@ c.onpointerup=e=>{
  }
  if(!click||transition)return
  if(!close()){zoom(2.35,e.clientX,e.clientY);return}
+ if(pinned&&hit&&Math.hypot(e.clientX-hit.mx,e.clientY-hit.my)<24){enter(hit.n);return}
  let old=hit;mouse=[e.clientX,e.clientY];draw()
  if(!hit){clear();return}
- if(e.pointerType==='touch'&&(!pinned||old?.n!==hit.n)){pinned=true;tip.hidden=true;dirty=true;return}
+ if(e.pointerType==='touch'&&(!pinned||old?.n!==hit.n)){pinned=true;tip.innerHTML=preview(hit.n);dirty=true;return}
  enter(hit.n)
 }
 // Precompute cool air haze and a soft square footprint for distant points.
@@ -411,7 +424,7 @@ function draw(){
  }else tip.hidden=true
  hit=found;c.style.cursor=hit?'pointer':drag?'grabbing':'grab'
  $('#scale').textContent=scale.toFixed(1)+'×'
- $('#hint').textContent=close()?(level.depth===4?'Use Back to return': (matchMedia('(pointer:coarse)').matches?'Tap to preview ':'Hover to preview ')+['departments','people','devices','events'][level.depth]+(matchMedia('(pointer:coarse)').matches?' · Tap again to inspect':' · Click to inspect')+(scale>1.05?' · Drag to pan':'')):'Scroll or pinch to zoom · Drag to rotate'
+ $('#hint').textContent=close()?(level.depth===4?'Use Back to return': (matchMedia('(pointer:coarse)').matches?'Tap to preview ':'Hover to preview ')+['departments','people','devices','events'][level.depth]+(matchMedia('(pointer:coarse)').matches?' · Tap card to inspect':' · Click to inspect')+(scale>1.05?' · Drag to pan':'')):'Scroll or pinch to zoom · Drag to rotate'
 }
 window.addEventListener("blur",()=>{stopGlide();drag=null;pointers.clear();clear()})
 function resize(){stopGlide();w=innerWidth;h=innerHeight;r=Math.min(w*.423,h*.392);let d=Math.min(devicePixelRatio,2);c.width=w*d;c.height=h*d;bounds();clear()}

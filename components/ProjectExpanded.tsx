@@ -186,7 +186,7 @@ export function ProjectExpanded({
           <h1 className="text-[2rem] md:text-[2.3rem] leading-tight font-semibold tracking-tight text-neutral-100 [overflow-wrap:anywhere]">{project.title}</h1>
           <p className="mt-3 text-[15px] leading-relaxed text-neutral-300">{project.subtitle}</p>
           <div className="mt-6 flex flex-col gap-3">
-            {project.links?.demo ? <Link href={project.links.demo} target="_blank" rel="noreferrer" className="cta cta-primary w-full"><span>Live demo</span><span aria-hidden>→</span></Link> : null}
+            {project.links?.demo ? <a href={project.links.demo} target="_blank" rel="noreferrer" className="cta cta-primary w-full"><span>Live demo</span><span aria-hidden>→</span></a> : null}
             {project.links?.repo ? <Link href={project.links.repo} target="_blank" rel="noreferrer" className="cta cta-secondary w-full"><span>GitHub repo</span><span aria-hidden>→</span></Link> : null}
             {project.links?.caseStudy ? <Link href={project.links.caseStudy} target="_blank" rel="noreferrer" className="cta cta-secondary w-full"><span>Case study</span><span aria-hidden>→</span></Link> : null}
           </div>

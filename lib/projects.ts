@@ -95,7 +95,7 @@ export const projects: Project[] = [
     heroMaxWidth: "none",
     description:
       "An unfamiliar laptop opens 18 finance files in 34 seconds. Where would you start? I designed Field to explore how motion and spatial context could guide an investigation. Follow the amber particles from the organization down to an individual event. This independent prototype uses synthetic data.",
-    links: { demo: "https://www.johntuttle.cv/field" },
+    links: { demo: "/field.html" },
     facts: [
       { label: "ROLE", value: "Visual Design / Interaction Design / Prototyping" },
       { label: "TEAM", value: "Independent, with AI-assisted development" },

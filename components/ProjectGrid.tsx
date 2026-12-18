@@ -13,7 +13,7 @@ type ProjectGridProps = {
 
 export function ProjectGrid({ onSelect }: ProjectGridProps) {
   const reducedMotion = useReducedMotion();
-  const preferredOrder = ["signal", "brand-designer", "dot-grid", "jt-cube"] as const;
+  const preferredOrder = ["field", "signal", "brand-designer", "dot-grid", "jt-cube"] as const;
   const orderedProjects = [...projects].sort((a, b) => {
     const aIndex = preferredOrder.indexOf(a.slug as (typeof preferredOrder)[number]);
     const bIndex = preferredOrder.indexOf(b.slug as (typeof preferredOrder)[number]);
@@ -76,7 +76,7 @@ export function ProjectGrid({ onSelect }: ProjectGridProps) {
                 unoptimized={project.preserveImageDetail}
                 className="object-cover transition-transform duration-200 ease-out group-hover:scale-[1.01]"
                 sizes="(min-width: 1024px) 33vw, 100vw"
-                priority={project.slug === "signal" || project.slug === "brand-designer"}
+                priority={project.slug === "field" || project.slug === "signal"}
               />
             )}
 

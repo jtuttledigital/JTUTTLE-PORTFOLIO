@@ -82,6 +82,28 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "field",
+    category: "CYBERSECURITY",
+    title: "Field",
+    subtitle: "Trace an unusual sign-in from a department to a single device.",
+    tileImage: "/projects/field/overview.webp",
+    tileVideoMp4: "/projects/field/orbit.mp4",
+    heroImage: "/projects/field/overview.webp",
+    heroWidth: 1600,
+    heroHeight: 1000,
+    preserveImageDetail: true,
+    heroMaxWidth: "none",
+    description:
+      "An unfamiliar laptop opens 18 finance files in 34 seconds. Where would you start? I designed Field to explore how motion and spatial context could guide an investigation. Follow the amber particles from the organization down to an individual event. This independent prototype uses synthetic data.",
+    links: { demo: "https://www.johntuttle.cv/field" },
+    facts: [
+      { label: "ROLE", value: "Visual Design / Interaction Design / Prototyping" },
+      { label: "TEAM", value: "Independent, with AI-assisted development" },
+      { label: "DURATION", value: "2026" },
+      { label: "TOOLS", value: "JavaScript, Canvas 2D, SVG" },
+    ],
+  },
+  {
     slug: "signal",
     category: "AI INTERACTION SYSTEM",
     title: "Signal",

@@ -1,0 +1,438 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Field — Cybersecurity prototype by John Tuttle</title><meta name="description" content="Explore an unusual sign-in in Field, an independent cybersecurity prototype using synthetic data.">
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:radial-gradient(ellipse at 55% 48%,#deeeff,#f3f9ff 70%,#fafcff);color:#142f4b;font:14px Arial,sans-serif;user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+header,footer,#dock,#trail,.brand{display:flex;align-items:center;gap:10px}header,footer{position:fixed;left:3vw;right:3vw;justify-content:space-between;pointer-events:none}header{top:4vh}footer{bottom:4vh}button,#dock{pointer-events:auto}button{cursor:pointer;background:transparent;border:0;font:inherit;color:inherit;min-height:36px;padding:0 11px;border-radius:18px}button:hover{background:#fff9}button:disabled{opacity:.35;cursor:default}.brand{gap:6px;min-width:0}
+.brand svg{width:32px;height:32px;flex:none}
+.lockup{font:600 20px/1 "Segoe Pro","Segoe UI","Segoe UI Variable Text",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;font-kerning:normal;letter-spacing:-.052em;color:#666666;display:inline-flex;align-items:center;white-space:nowrap;gap:16px}
+
+
+#alert{flex-shrink:0}small,#scale,#trail{font:11px monospace;letter-spacing:1px;text-transform:uppercase;color:#435f7b}.glass{background:linear-gradient(120deg,#ffffffce,#ffffff75);box-shadow:0 8px 28px #214b8312,inset 0 0 0 1px #fff9;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-radius:25px}
+#dock{padding:4px;gap:0}#dock button{font-size:19px;width:39px}#scale{text-align:center;width:56px}#alert{padding:0 17px;font-size:13px;height:40px}i{display:inline-block;width:7px;height:7px;background:#dc640a;border-radius:50%;margin-right:8px}#tip{position:fixed;width:222px;padding:17px;pointer-events:none;border-radius:18px}h2{font-size:19px;font-weight:500;letter-spacing:-.6px;margin:9px 0 4px}p{margin:4px 0 12px;color:#39536f;line-height:1.45}#tip small{font-size:10px}#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(4vh + 12px);color:#374f6b;font-size:13px;text-align:center;pointer-events:none;text-shadow:0 0 5px white}#trail{gap:0;margin-left:12px;letter-spacing:0}#trail button{padding:0 7px}#back{padding:0 15px}#panel{position:fixed;top:14vh;left:3vw;padding:18px;max-width:260px}#panel p{margin-bottom:2px}#panel button{display:block;text-align:left;padding-left:0;font-size:13px}#panel button:hover{text-decoration:underline}#tip{z-index:4}
+@media(max-width:860px){#hint{bottom:calc(4vh + 59px);width:95%;font-size:12px}#trail{position:fixed;top:calc(4vh + 45px);left:2vw}#panel{top:calc(4vh + 88px);padding:10px 14px}#panel h2{font-size:16px;margin:3px 0}#panel button{display:inline-block;min-height:28px;font-size:12px}#panel p{font-size:12px}footer small{font-size:9px}#dock button{width:34px;padding:0}#scale{width:46px}}
+#trail{white-space:nowrap;pointer-events:auto;overflow-x:auto;max-width:calc(94vw - 435px)}
+#panel{max-height:69vh;overflow:auto}
+@media(max-width:860px){#trail{max-width:96vw}#panel{max-height:26vh;max-width:94vw}#panel button{padding-right:12px}#hint{max-width:95vw}}
+@media(max-width:520px){
+ .brand{gap:4px}.brand svg{width:24px;height:24px}
+ .lockup{font-size:17px}.lockup{gap:9px}
+ #alert{padding:0 10px;font-size:12px}
+}
+@media(max-width:355px){
+ .lockup{font-size:15px}.lockup{gap:6px}.brand svg{width:21px;height:21px}
+ #alert{padding:0 7px;font-size:11px}
+}
+#context{position:fixed;top:calc(4vh + 45px);left:3vw;font-size:12px;color:#39536f;pointer-events:none;text-shadow:0 0 4px white}
+#panel{top:max(14vh,calc(4vh + 70px))}
+@media(max-width:860px){#panel{top:calc(4vh + 88px)}#context{font-size:11px}#trail{margin:0;max-width:94vw}}
+@media(max-height:520px){#panel{max-height:46vh}#hint{display:none}}
+</style>
+<canvas aria-label="Particle field. Zoom with the wheel or plus and minus. Use Tab to reach the alert and zoom controls."></canvas>
+<header><div class=brand><svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="100 220 500 480">
+<path fill="#F25022" d="M177 605C49 453 104 229 303 229 411 229 533 329 586 443C525 339.4 413.9 254.3 314.3 255 133.1 256.2 70.8 456.9 177.7 596.8C195.9 630.9 238 678 302.8 678 405.7 678 657.6 546.6 570.6 455.3L578 462C677 554 417 695 310 695 243 695 198 641 177 605Z"/>
+<path fill="#7FBA00" d="M178.1 591.7C84.1 459.4 151 272.9 321.2 271 415.7 269.9 520 345.9 586 443C512 356.3 418.6 295.2 332.5 297 180.1 300.2 105.8 463.3 178.8 583.5C192.6 614.6 230 650.7 291.2 650.7 387.5 650.7 626.4 534.8 558.8 444.5L566.1 451.2C645.8 542.1 398.8 667.7 298.4 667.7 235 667.7 194.7 624.7 178.1 591.7Z"/>
+<path fill="#00A4EF" d="M179.2 578.5C119.2 465.7 197.9 316.8 339.5 313 420.4 310.8 507 362.7 586 443C499 373.1 423.3 336.1 350.8 339 227 344.1 140.9 469.6 179.9 570.3C189.3 598.3 222 623.3 279.6 623.3 369.2 623.3 595.2 522.9 546.9 433.8L554.2 440.5C614.6 530.2 380.5 640.3 286.8 640.3 227 640.3 191.4 608.4 179.2 578.5Z"/>
+<path fill="#FFB900" d="M180.3 565.2C154.2 472.1 244.9 360.8 357.7 355 425.1 351.7 494 379.6 586 443C486 390 428 377 369 381 274 388 176 476 181 557C186 582 214 596 268 596 351 596 564 511 535 423L542.4 429.7C583.4 518.4 362.3 613 275.2 613 219 613 188.1 592.1 180.3 565.2Z"/>
+</svg><span class="lockup"><span>Field</span></span><div id=trail></div></div><button class=glass id=alert><i></i>Review unusual sign-in ↗</button></header><div id="context">Independent cybersecurity prototype</div>
+<div class=glass id=panel hidden></div><div id=tip class=glass hidden></div>
+<div id=hint></div>
+<footer><button id=back class=glass>← Back</button><small id=tag>Synthetic data</small><div id=dock class=glass><button id=minus aria-label="Zoom out">−</button><button id=scale title="Reset view" style="font:12px monospace;width:61px">1.0×</button><button id=plus aria-label="Zoom in">+</button><button id=pause aria-label="Pause motion">Ⅱ</button></div></footer>
+<script>
+const $=q=>document.querySelector(q),c=$('canvas'),g=c.getContext('2d'),step=1
+const fieldNodes=[],tau=Math.PI*2,root=node(null,'Organization','6 teams · 36 people · 73 devices')
+function node(parent,name,detail){
+ let n={parent,name,detail,children:[],depth:parent?parent.depth+1:0,id:fieldNodes.length,path:parent?parent.path+' / '+name:name}
+ if(parent)parent.children.push(n)
+ fieldNodes.push(n);return n
+}
+let finance,maya,session
+;['Finance','Operations','Design','Engineering','Sales','People'].forEach((team,i)=>{
+ let group=node(root,team,'6 people · '+(i?12:13)+' devices')
+ if(!i)finance=group
+ ;['Maya Theo Ava Ian Jo Sam','Ali Rob Ann Li Gia Lee','Kai Rio Ben Mia Max Sol','Noa Bea Eva Vic Ray Ona','Kim Eli Alex Ivo Ada Tom','Ida Dan Fay Ana Ian Jun'][i].split(' ').forEach((name,k)=>{
+ let person=node(group,name+' '+['Chen','Patel','Park','Hart','Reed','Diaz'][(i+k)%6],['Analyst','Lead','Coordinator','Specialist','Associate','Manager'][k]+' · '+team)
+ if(!i&&!k)maya=person
+ ;['Work laptop','Phone',...(person===maya?['Unknown laptop']:[])].forEach((device,j)=>{
+ let code=j===2?'S-0482':'S-'+(1000+i*100+k*2+j),d=node(person,device,code+' · '+(j===2?'New device':'Managed device'))
+ if(j===2)session=d
+ let events=j===2?['09:42:17|New sign-in','09:42:51|18 finance files opened']:['09:30:00|Identity verified','09:41:03|Session active']
+ for(let e of events){let [time,desc]=e.split('|');node(d,desc,time+' · '+code)}
+ })
+ })
+})
+// The simulated guest device joins the network only when the alert fires.
+function children(n){return n===maya&&!step?n.children.slice(0,2):n.children}
+function flagged(n){return step&&step!==4&&[finance,maya,session,...session.children].includes(n)}
+const kind=['Organization','Department','Person','Device','Event']
+function details(n){
+ if(n.depth===1){
+   const devices=n.children.reduce((total,p)=>total+p.children.length,0)
+   const alerts=n.children.filter(flagged).length
+   return n.children.length+' people · '+devices+' devices<br>'+(alerts?alerts+' open alert':'No open alerts')
+ }
+ if(n.depth===2)return n.detail+'<br>'+n.children.length+' devices · '+(flagged(n)?'1 flagged session':'No open alerts')
+ if(n.depth===3)return n.detail+'<br>'+n.children.length+' recorded events'
+ return n.detail
+}
+function preview(n){
+ const action=['','department','profile','device','event'][n.depth]
+ return '<small>'+(flagged(n)?'<i></i>':'')+kind[n.depth]+'</small><h2>'+n.name+'</h2><p>'+details(n)+'</p><small>'+(pinned?'Tap again':'Click')+' to open '+action+' ↗</small>'
+}
+function lineage(n){let path=[];while(n){path.unshift(n);n=n.parent}return path}
+let seed=12,rand=()=> (seed=seed*16807%2147483647)/2147483647
+const points=Array.from({length:23000},(_,i)=>[rand()*6.283,rand()*6.283,(rand()-.5)*(i%7?.055:.64),rand()])
+const people=root.children.flatMap(n=>n.children),tip=$('#tip'),panel=$('#panel'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
+let w,h,r,t=0,angle=0,paused=reduce,level=root,stack=[],scale=1,goal=1,x=0,y=0,tx=0,ty=0,mouse=null,hit=null,pinned=false,drag=null,pointers=new Map(),gap=0,dirty=true
+const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),close=()=>scale>=1.6||level!==root
+let proximity=null,lightTime=0,settling=false
+const lit=new Set()
+function clear(){proximity=null;follow=false;mouse=hit=null;tip.hidden=true;pinned=false;dirty=true;c.style.cursor='grab'}
+function bounds(){let b=r*(goal-1)*1.13;tx=clamp(tx,-b,b);ty=clamp(ty,-b,b)}
+// Release velocity in CSS pixels/ms. Direct manipulation stays under the pointer.
+let vx=0,vy=0,sampleTime=0
+function stopGlide(){vx=vy=0}
+function coast(dt){
+ if(!vx&&!vy)return false
+ const orbit=scale<=1.05,tau=orbit?128:112
+ const decay=Math.exp(-dt/tau),travel=tau*(1-decay)
+ if(orbit)angle+=vx*travel*.007
+ else{
+   tx=x+vx*travel;ty=y+vy*travel
+   const nx=tx,ny=ty
+   bounds()
+   if(nx!==tx)vx=0
+   if(ny!==ty)vy=0
+   x=tx;y=ty
+ }
+ vx*=decay;vy*=decay
+ if(Math.hypot(vx,vy)<.008)stopGlide()
+ return true
+}
+function zoom(s,X=w/2,Y=h/2){stopGlide();clear();let k=clamp(s,1,4.5)/goal;tx=(tx-X+w/2)*k+X-w/2;ty=(ty-Y+h/2)*k+Y-h/2;goal*=k;bounds()}
+function frame(){stopGlide();clear();goal=1;tx=ty=angle=0}
+// Each point keeps its identity, device and event as the projection changes.
+const batches=new Map(fieldNodes.map(n=>[n,[]]))
+for(let id=0;id<points.length;id++){
+ const [u,v,j,b]=points[id],offset=(u-5.45+tau)%tau
+ const owner=offset<.34?maya:people[1+Math.floor((offset-.34)/(tau-.34)*35)]
+ const device=owner.children[Math.floor(b*owner.children.length)]
+ const event=device.children[Math.floor(v/tau*device.children.length)]
+ const point={id,u,v,j,b,owner,device,event,X:0,Y:0}
+ for(const n of [root,owner.parent,owner,device,event])batches.get(n).push(point)
+}
+batches.get(root).sort((a,b)=>Number(a.owner===maya)-Number(b.owner===maya))
+const anchor=batches.get(maya).find(p=>Math.abs(p.u-5.62)<.04&&Math.abs(p.j)<.02&&p.b>.7)
+let transition=null,alertX=0,alertY=0,follow=false
+function prepare(n){stopGlide()
+ if(reduce||paused){transition=null;return}
+ // Capture the actual painted positions, including an interrupted transition.
+ const source=new Map(),outgoing=[],inward=n.depth>level.depth
+ const retained=inward?new Set(batches.get(n)):null
+ for(const p of batches.get(level)){
+   if(!inward||retained.has(p))source.set(p.id,{x:p.X,y:p.Y,size:p.size,alpha:p.alpha,paint:p.paint})
+ }
+ if(inward){
+   for(const layer of layers)for(const p of layer.items){
+     if(!retained.has(p))outgoing.push({x:p.X,y:p.Y,size:p.size,alpha:p.alpha,paint:p.paint})
+   }
+ }
+ transition={source,outgoing,start:performance.now(),inward}
+}
+function focusAlert(){stopGlide()
+ while(stack.length)back()
+ clear();transition=null;draw();goal=2.6;follow=true;track()
+ panel.hidden=false
+ panel.innerHTML='<small><i></i>Unusual sign-in</small><h2>Finance</h2><p>A new device opened 18 files in 34 seconds. Follow the amber particles to see whose account was used.</p><button onclick="enter(finance)">Inspect Finance ↗</button><button onclick="frame();ui()">Dismiss</button>'
+}
+function track(){tx=-alertX*r*goal;ty=-alertY*r*goal;bounds()}
+function enter(n){
+ if(n.parent!==level)return
+ prepare(n);stack.push({level,scale,x,y,angle,t});level=n;clear();scale=goal=1;x=y=tx=ty=angle=0;ui()
+
+}
+function back(){if(!stack.length){frame();return}let a=stack.pop();prepare(a.level);level=a.level;scale=goal=a.scale;x=tx=a.x;y=ty=a.y;angle=a.angle;t=a.t;clear();ui()}
+function ui(){
+ let path=stack.map(a=>a.level).concat(level)
+ $('#trail').innerHTML=level===root?'':path.map((n,i)=>'<button onclick="restore('+i+')">'+(n===root?'Field':n.name)+'</button>').join(' / ')
+ $('#back').hidden=level===root;$('#tag').hidden=level!==root
+ $('#context').hidden=level!==root
+ panel.hidden=level===root
+ panel.innerHTML='<small>'+kind[level.depth]+'</small><h2>'+level.name+'</h2><p>'+details(level)+'</p>'+level.children.map(n=>'<button onclick="enter(fieldNodes['+n.id+'])">'+(flagged(n)?'<i></i>':'')+n.name+' ↗</button>').join('')
+ $('#pause').textContent=paused?'▶':'Ⅱ';$('#pause').setAttribute('aria-label',paused?'Resume motion':'Pause motion')
+ dirty=true
+}
+function restore(i){
+ if(i>=stack.length)return
+ stack.length=i+1
+ back()
+}
+$('#alert').onclick=focusAlert;$('#back').onclick=back;$('#scale').onclick=frame;$('#plus').onclick=()=>zoom(goal*1.45);$('#minus').onclick=()=>zoom(goal/1.45)
+$('#pause').onclick=()=>{transition=null;stopGlide();proximity=null;paused=!paused;ui()}
+onkeydown=e=>{if(e.key==='Escape')back();if(e.key==='+'||e.key==='=')zoom(goal*1.35);if(e.key==='-')zoom(goal/1.35)}
+c.onwheel=e=>{e.preventDefault();zoom(goal*Math.exp(-e.deltaY*(e.ctrlKey?.012:e.deltaMode?.04:.0018)),e.clientX,e.clientY)}
+c.onpointerdown=e=>{proximity=null;
+ stopGlide();sampleTime=e.timeStamp
+ if(!pointers.size){follow=false;goal=scale;tx=x;ty=y}
+ pointers.set(e.pointerId,e);c.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,moved:pointers.size>1};gap=0}
+c.onpointermove=e=>{
+ let X=e.clientX,Y=e.clientY
+ if(!drag){
+   if(e.pointerType==='mouse'||e.pointerType==='pen'){
+     if(!paused&&!reduce)proximity=[X,Y]
+     if(e.pointerType==='mouse'&&(close()||goal>=1.6)){stopGlide();mouse=[X,Y]}
+     dirty=true
+   }
+   return
+ }
+ pointers.set(e.pointerId,e)
+ if(pointers.size===2){let [a,b]=[...pointers.values()],v=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(gap)zoom(goal*v/gap,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2);gap=v;return}
+ let dx=X-drag.x,dy=Y-drag.y
+ if(drag.moved||Math.hypot(dx,dy)>4){
+   const dt=Math.max(6,e.timeStamp-sampleTime),blend=1-Math.exp(-dt/32)
+   sampleTime=e.timeStamp
+   if(!reduce&&!paused){
+     vx+=(dx/dt-vx)*blend
+     vy+=((goal<=1.05?0:dy/dt)-vy)*blend
+   }
+   clear();drag={x:X,y:Y,moved:true}
+   if(goal<=1.05)angle+=dx*.007
+   else{tx+=dx;ty+=dy;bounds();x=tx;y=ty}
+ }
+}
+c.onpointerleave=()=>{if(!pinned)clear()}
+c.onpointercancel=()=>{stopGlide();drag=null;pointers.clear();clear()}
+c.onpointerup=e=>{
+ pointers.delete(e.pointerId)
+ if(pointers.size){stopGlide();sampleTime=e.timeStamp;let a=[...pointers.values()][0];drag={x:a.clientX,y:a.clientY,moved:true};return}
+ let click=drag&&!drag.moved;drag=null
+ const age=Math.max(0,e.timeStamp-sampleTime)
+ if(click||paused||reduce||age>85||transition)stopGlide()
+ else{
+   const speed=Math.hypot(vx,vy)
+   const gain=Math.min(.72,(scale<=1.05?.32:.68)/Math.max(.001,speed))*Math.exp(-age/40)
+   vx*=gain;vy*=gain
+ }
+ if(!click||transition)return
+ if(!close()){zoom(2.35,e.clientX,e.clientY);return}
+ let old=hit;mouse=[e.clientX,e.clientY];draw()
+ if(!hit){clear();return}
+ if(e.pointerType==='touch'&&(!pinned||old?.n!==hit.n)){pinned=true;tip.hidden=true;dirty=true;return}
+ enter(hit.n)
+}
+// Precompute cool air haze and a soft square footprint for distant points.
+const layers=Array.from({length:64},(_,i)=>{
+ const near=i/63,air=(1-near)**1.65
+ const inks=[[5,39,117],[14,78,229],[0,147,196],[225,84,4]]
+ const paints=inks.map((ink,k)=>{
+   const fog=air*(k===3?.35:.86)
+   const color='rgb('+ink.map((v,j)=>Math.round(v+([183,221,255][j]-v)*fog)).join(',')+')'
+   if(near>.49)return {color}
+   const tile=document.createElement('canvas')
+   tile.width=tile.height=48
+   const brush=tile.getContext('2d')
+   brush.fillStyle=color
+   brush.shadowColor=color;brush.shadowBlur=1+10*(1-near*2)
+   brush.shadowOffsetX=64
+   brush.fillRect(-48,16,16,16)
+   return {tile}
+ })
+ return {paints,items:[]}
+})
+function ease(v){
+ v=clamp(v,0,1)
+ return v*v*v*(10+v*(-15+6*v))
+}
+function paintSample(paint,u,v,s,alpha){
+ g.globalAlpha=clamp(alpha,0,1)
+ if(paint.tile)g.drawImage(paint.tile,u-s,v-s,s*3,s*3)
+ else{g.fillStyle=paint.color;g.fillRect(u,v,s,s)}
+}
+// Connect sparse samples in path order only within a single strand.
+function traceStrands(batch,opacity){
+ if(level.depth<3||opacity<=0)return
+ const lanes=level.depth===3?7:5
+ if(!batch.strands){
+   batch.strands=Array.from({length:lanes},()=>[])
+   for(const p of batch)batch.strands[(p.id*37)%lanes].push(p)
+   for(const strand of batch.strands)strand.sort((a,b)=>a.span-b.span)
+ }
+ g.lineWidth=.7
+ for(const strand of batch.strands){
+   g.beginPath()
+   for(let i=0;i<strand.length;i++){
+     const p=strand[i],q=strand[(i+1)%strand.length]
+     if((q.span-p.span+1)%1>.09||p===hit?.point||q===hit?.point)continue
+     g.moveTo(p.X-w/2-x,p.Y-h/2-y)
+     g.lineTo(q.X-w/2-x,q.Y-h/2-y)
+   }
+   g.globalAlpha=opacity*(level.depth===4?.24:.14)
+   g.strokeStyle=flagged(level)?'#dc670e':'#2464b7'
+   g.stroke()
+ }
+ g.globalAlpha=1
+}
+function draw(){
+ const nearby=[]
+ const hover=proximity&&!drag&&!transition&&!paused&&!reduce&&!vx&&!vy&&Math.abs(goal-scale)<.025
+ const stamp=performance.now(),delta=Math.min(55,stamp-lightTime)
+ lightTime=stamp
+ let d=Math.min(devicePixelRatio,2),R=r*scale,cx=w/2+x,cy=h/2+y
+ g.setTransform(d,0,0,d,cx*d,cy*d);g.clearRect(-cx,-cy,w,h)
+ let {sin,cos}=Math,a=angle+.25*sin(t*.7),ca=cos(a),sa=sin(a),best=21*21,found=null,sub=level!==root&&level.children.length
+ // Keep the inspected sample under the pointer while other points flow past.
+ const held=hit&&mouse&&!transition&&Math.hypot(mouse[0]-hit.mx,mouse[1]-hit.my)<6
+ if(held)found={...hit,U:hit.screenX-cx,V:hit.screenY-cy}
+ const batch=batches.get(level)
+ const phase=transition?clamp((performance.now()-transition.start)/780,0,1):1
+ // Clear visual space before the selected points unfold. Reverse on return.
+ const mix=transition?.inward?ease((phase-.09)/.91):ease(phase/.91)
+ const context=transition?.inward?1-ease(phase/.48):ease((phase-.52)/.48)
+ if(transition?.inward&&context>0){
+   for(const p of transition.outgoing)paintSample(p.paint,p.x-cx,p.y-cy,p.size,p.alpha*context)
+ }
+ if(phase===1)transition=null
+ let ax=0,ay=0,ac=0
+ for(const layer of layers)layer.items.length=0
+ for(const point of batch){
+ const {u,v,j,b,id,owner,device,event}=point
+ let X,Y,D,n,hot
+ if(level===root){
+   // Same surface, projection and time for healthy and flagged points.
+   const f=v+2*u+t*.38,q=.67+(.29+.08*sin(3*u+t))*cos(f)+j+.08*sin(4*u+t*.6)
+   const px=q*cos(u),py=q*sin(u),pz=.35*sin(f)+.29*sin(2*u+t*.45)+j,Z=pz*ca-px*sa
+   X=px*ca+pz*sa;Y=py*.8-Z*.6;D=py*.6+Z*.8
+   n=owner.parent;hot=owner===maya
+
+ }else{
+   // Map the wave to a closed path, keeping related samples in adjacent arcs.
+   const depth=level.depth
+   const span=depth===1?((owner.parent.children.indexOf(owner)+1)%owner.parent.children.length+b)/owner.parent.children.length:
+     depth===2?((device===session?1:device===maya.children[1]?2:owner.children.indexOf(device))+v/tau)/owner.children.length:
+     depth===3?v/tau:(id*.618034)%1
+   point.span=span
+   const u0=tau*span-2.28
+   const count=[0,17,11,7,5][depth]
+   const lane=2*((id*37)%count)/(count-1)-1
+   // Integer harmonics meet at the seam. Sparse levels get tighter folds.
+   const folds=depth+1,phase=folds*u0-.55*t
+   const twist=depth*u0+.38*t+.5*lane
+   const band=(.208-.025*depth)*lane
+   const radius=.674+(.054+.018*depth)*sin(phase)+.033*cos(3*u0+.32*t)
+     +band*cos(twist)+.035*lane+j*.09
+   const lift=(.10+.024*depth)*cos(phase)+band*sin(twist)+.044*sin(2*u0+t*.4)
+   const az=u0+angle+.10*sin(.46*t)
+   const tilt=.56+.16*sin(.42*t+angle)
+   const front=radius*sin(az)
+   const fit=w<860?.86:1
+   X=fit*radius*cos(az)
+   Y=fit*(front*cos(tilt)-lift*sin(tilt))+(w<860?.21:.025)
+   D=front*sin(tilt)+lift*cos(tilt)
+   n=depth===1?owner:depth===2?device:event;hot=n===maya||n===session||n.parent===session
+ }
+ // Project the same coordinates for drawing, picking and alert tracking.
+ const perspective=1/(1-D*(level===root?.21:.105))
+ X*=perspective;Y*=perspective
+ if(point===anchor&&level===root){ax=X;ay=Y;ac=1}
+ let U=X*R,V=Y*R,fade=1
+ const start=transition?.source.get(id)
+ if(start){
+   U+=(start.x-cx-U)*(1-mix)
+   V+=(start.y-cy-V)*(1-mix)
+ }else if(transition)fade=context
+ if(held&&point===hit.point){
+   point.X=hit.screenX-point.size/2;point.Y=hit.screenY-point.size/2
+   layers[63].items.push(point)
+   continue
+ }
+ point.X=U+cx;point.Y=V+cy
+ if(U+cx< -12||V+cy< -12||U+cx>w||V+cy>h)continue
+ const near=clamp(.5+D*.59,0,1)
+ const layer=layers[Math.round(near*63)]
+ const grain=level===root?b:(id*.754877666)%1
+ const size=(.7+grain*1.06)*(.77+.59*near)*perspective*Math.max(.75,r/245)*Math.pow(scale,.78)*(level===root?1:level.depth===1?1.08:1.20+.13*level.depth)
+ point.size=start?.size?start.size+(size-start.size)*mix:size
+ const opacity=fade*(hot?.63+.35*near:.24+.65*near+.1*b)
+ point.alpha=start?.paint?start.alpha+(opacity-start.alpha)*mix:opacity
+ point.paint=layer.paints[hot?3:grain<.17?2:near>.53+(grain-.5)*.48?0:1]
+ layer.items.push(point)
+ // Rank individual points in screen space. Never offset their positions or hit boxes.
+ if(hover){
+   const dx=point.X+size/2-proximity[0],dy=point.Y+size/2-proximity[1]
+   const score=(dx*dx+dy*dy)/(0.55+near)
+   if(score<2500&&(nearby.length<4||score<nearby[3].score)){
+     point.score=score;point.warm=hot
+     nearby.push(point);nearby.sort((a,b)=>a.score-b.score)
+     if(nearby.length>4)nearby.pop()
+   }
+ }
+ if(level.children.length&&!held&&mouse&&close()&&!transition&&Math.abs(goal-scale)<.025){
+   const dist=Math.max(0,Math.abs(point.X+size/2-mouse[0])-size/2)**2+Math.max(0,Math.abs(point.Y+size/2-mouse[1])-size/2)**2
+   const score=hot&&dist<36?dist-36:dist
+   if(score<best){best=score;found={n,U:U+size/2,V:V+size/2,hot,point,mx:mouse[0],my:mouse[1],screenX:point.X+size/2,screenY:point.Y+size/2}}
+ }
+ }
+ settling=false
+ for(const p of lit)p.target=0
+ nearby.forEach((p,i)=>{
+   p.target=Math.exp(-p.score/760)*(1-i*.17)
+   lit.add(p)
+ })
+ for(const p of lit){
+   const old=p.light||0
+   const blend=1-Math.exp(-delta/(p.target>old?72:112))
+   p.light=paused||reduce||transition?0:old+(p.target-old)*blend
+   if(p.light<.008&&(!p.target||paused||reduce||transition)){lit.delete(p);p.light=0}
+   else if(Math.abs(p.target-p.light)>.008)settling=true
+ }
+ traceStrands(batch,mix)
+ // Composite back to front so nearby folds occlude distant ones.
+ for(const layer of layers){
+   for(const p of layer.items){
+     const s=p.size,u=p.X-cx,v=p.Y-cy
+     const oldPaint=transition?.source.get(p.id)?.paint
+     if(oldPaint&&oldPaint!==p.paint){
+       paintSample(oldPaint,u,v,s,p.alpha*(1-mix))
+       paintSample(p.paint,u,v,s,p.alpha*mix)
+     }else paintSample(p.paint,u,v,s,p.alpha)
+     if(p.light){
+       const spread=p.light*Math.min(1.35,.45+s*.23)
+       g.fillStyle=p.warm?'#ff9a25':'#00b8f3'
+       g.globalAlpha=p.light*.87
+       g.fillRect(u-spread,v-spread,s+2*spread,s+2*spread)
+     }
+   }
+ }
+ if(ac){alertX=ax/ac;alertY=ay/ac}
+ g.globalAlpha=1
+ if(found){
+ let {n,U,V,hot}=found
+ g.beginPath();g.arc(U,V,11,0,7);g.strokeStyle='white';g.lineWidth=4;g.stroke();g.strokeStyle=hot?'#b35800':'#163b6a';g.lineWidth=1.5;g.stroke()
+ if(n!==hit?.n||tip.hidden)tip.innerHTML=preview(n)
+ tip.hidden=false;tip.style.left=clamp(U+cx+(U+cx>w-255?-242:21),6,w-228)+'px';tip.style.top=clamp(V+cy-65,8,h-tip.offsetHeight-8)+'px'
+ }else tip.hidden=true
+ hit=found;c.style.cursor=hit?'pointer':drag?'grabbing':'grab'
+ $('#scale').textContent=scale.toFixed(1)+'×'
+ $('#hint').textContent=close()?(level.depth===4?'Use Back to return': (matchMedia('(pointer:coarse)').matches?'Tap to preview ':'Hover to preview ')+['departments','people','devices','events'][level.depth]+(matchMedia('(pointer:coarse)').matches?' · Tap again to inspect':' · Click to inspect')+(scale>1.05?' · Drag to pan':'')):'Scroll or pinch to zoom · Drag to rotate'
+}
+window.addEventListener("blur",()=>{stopGlide();drag=null;pointers.clear();clear()})
+function resize(){stopGlide();w=innerWidth;h=innerHeight;r=Math.min(w*.423,h*.392);let d=Math.min(devicePixelRatio,2);c.width=w*d;c.height=h*d;bounds();clear()}
+let last=0,flowRate=1
+function loop(now){
+ let dt=Math.min(80,now-last),k=reduce||paused?1:1-Math.exp(-dt/(pointers.size>1?32:follow?65:94))
+ if(dt>25){
+ last=now
+ if(!drag&&!paused&&!reduce&&coast(dt))dirty=true
+ if(follow&&level===root&&!hit)track()
+ let moving=Math.abs(goal-scale)>.0005||Math.abs(tx-x)+Math.abs(ty-y)>.1
+ if(moving){scale+=(goal-scale)*k;x+=(tx-x)*k;y+=(ty-y)*k}
+ else{scale=goal;x=tx;y=ty}
+ let animate=!paused&&!drag&&(!hit||!reduce)
+ if(animate){
+   flowRate+=((hit?.24:1)-flowRate)*(1-Math.exp(-dt/(hit?135:280)))
+   t+=dt*.00048*flowRate/scale
+ }
+ if(animate||dirty||moving||transition||settling){draw();dirty=false}
+ }
+ requestAnimationFrame(loop)
+}
+onresize=resize;resize();ui();draw();requestAnimationFrame(loop)
+</script></html>

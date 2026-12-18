@@ -1,6 +1,20 @@
 type ProgressStep = { title: string; description: string };
 
 const progression: Record<string, ProgressStep[]> = {
+  field: [
+    {
+      title: "Keep the alert in motion",
+      description: "The amber particles move with the rest of the field so the alert stays connected to the department it affects.",
+    },
+    {
+      title: "Change the question at each scale",
+      description: "The first preview shows a department’s people, devices, and alerts. Each step reveals a narrower view until the two events on the unknown laptop explain the warning.",
+    },
+    {
+      title: "Keep a way back",
+      description: "Selected particles unfold as their neighbors fade. Going back restores the previous angle and zoom so the investigator can pick up where they left off.",
+    },
+  ],
   signal: [
     {
       title: "A continuous form",

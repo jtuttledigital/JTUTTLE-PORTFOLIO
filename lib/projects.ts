@@ -84,18 +84,12 @@ export const projects: Project[] = [
   {
     slug: "field",
     category: "CYBERSECURITY",
-    title: "Field",
-    subtitle: "Trace an unusual sign-in from a department to a single device.",
-    tileImage: "/projects/field/overview.webp",
-    tileVideoMp4: "/projects/field/orbit.mp4",
-    heroImage: "/projects/field/overview.webp",
-    heroWidth: 1600,
-    heroHeight: 1000,
-    preserveImageDetail: true,
-    heroMaxWidth: "none",
+    title: "HALO",
+    subtitle: "A security monitor that changes shape as risk rises.",
+    tileImage: "/projects/halo/mark.svg",
     description:
-      "An unfamiliar laptop opens 18 finance files in 34 seconds. Where would you start? I designed Field to explore how motion and spatial context could guide an investigation. Follow the amber particles from the organization down to an individual event. This independent prototype uses synthetic data.",
-    links: { demo: "/field.html" },
+      "How do you spot a problem on a screen that’s always in motion? I designed HALO around a steady ring of particles. As risk rises, the ring distorts. Choose High, then follow the marked cluster from Finance to the unfamiliar laptop that opened 18 files in 34 seconds. This independent prototype uses simulated activity.",
+    links: { demo: "/halo.html" },
     facts: [
       { label: "ROLE", value: "Visual Design / Interaction Design / Prototyping" },
       { label: "TEAM", value: "Independent, with AI-assisted development" },

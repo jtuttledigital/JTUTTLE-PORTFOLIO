@@ -1,0 +1,560 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" sizes="any" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0iIzE4NTlkYiIgZmlsbC1ydWxlPSJldmVub2RkIj48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMzIgMjQgMjQpIj48cGF0aCBkPSJNMSAyNEMxIDE0IDE1IDEwIDI3IDEwQzM5IDEwIDQ3IDE0IDQ3IDIxQzQ3IDI5IDM1IDM4IDE4IDM4QzggMzggMSAzMyAxIDI0Wk01IDIzQzUgMjkgMTIgMzIgMjEgMzJDMzMgMzIgNDQgMjYgNDQgMjFDNDQgMTYgMzcgMTMgMjcgMTNDMTYgMTMgNSAxNyA1IDIzWiIvPjxwYXRoIGQ9Ik05IDIzQzkgMTggMTkgMTUgMjcgMTVDMzUgMTUgNDAgMTcgNDAgMjFDNDAgMjUgMzAgMzAgMjAgMzBDMTMgMzAgOSAyNyA5IDIzWk0xNCAyMkMxNCAyNCAxNyAyNSAyMiAyNUMyOSAyNSAzNiAyMyAzNiAyMUMzNiAxOSAzMiAxOCAyNyAxOEMyMSAxOCAxNCAyMCAxNCAyMloiLz48L2c+PC9zdmc+"><title>HALO · Security Monitor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#152c51;background:radial-gradient(ellipse at 53% 42%,white 30%,#f5f9ff 72%,#e7effb);height:100dvh;overflow:hidden;--blue:#1859db;--status:#0fa582}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+header,footer,.row,.glass,button,.brand{display:flex;align-items:center}header,footer{position:absolute;left:3%;right:3%;justify-content:space-between;pointer-events:none}header{top:4%}footer{bottom:4%}button,footer>*,header>*{pointer-events:auto}button{background:none;border:none;border-radius:22px;color:inherit;font:inherit;cursor:pointer;justify-content:center;gap:9px;padding:0 13px;height:40px;transition:background .2s,color .2s}button:hover{color:var(--blue);background:#dfeaffaa}svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round}
+.brand{letter-spacing:4px;font-weight:650;font-size:22px;gap:12px}.brand svg{width:42px;height:42px;color:var(--blue)}.sub{margin-left:18px;border-left:1px solid #c8d4e4;padding:3px 0 3px 18px;color:#536884}
+.row{gap:10px}.light,i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--status);box-shadow:0 0 0 4px color-mix(in srgb,var(--status) 10%,transparent)}i{margin-right:10px;background:#f69019}#time,small,#tag{font:11px ui-monospace,monospace;letter-spacing:1px;color:#647b9b;text-transform:uppercase}#time{margin-left:15px;font-size:13px}
+.glass{background:#ffffffad;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid #fff;border-radius:30px;box-shadow:0 7px 26px #253f7310,0 1px 4px #3450780e,inset 0 0 0 1px #e3ebf776;padding:5px}
+nav{position:absolute;top:50%;transform:translateY(-50%);left:3%;flex-direction:column;gap:5px;z-index:5;width:54px;transition:width .34s;overflow:auto;max-height:72dvh;scrollbar-width:none}nav button{width:100%;flex:none;justify-content:flex-start;padding:0 11px;gap:16px;overflow:hidden;white-space:nowrap}nav span{opacity:0;transition:opacity .25s}nav.open{width:222px;background:#e3edffb8;align-items:start}nav.open span{opacity:1}nav.open button{width:168px}nav.open button.current{border-radius:22px 0 0 22px;width:177px}nav.open:before{content:'';position:absolute;right:5px;top:5px;bottom:5px;width:42px;background:white;border-radius:26px}#quick{position:absolute;right:5px;top:5px;display:none}nav.open #quick{display:block}nav.open #quick button{width:42px;margin-bottom:5px}nav hr{width:24px;flex:none;border:none;border-top:1px solid #d8e3f3;margin:5px auto}.current{color:#1859db;background:#e3edff}nav.open .current{background:white}
+#states{position:absolute;left:50%;transform:translateX(-50%);font-size:13px;color:#516782;background:#dee8f69e}#states .current{background:white;box-shadow:0 2px 6px #244f8930;color:#173769}#states button:before{content:'';width:6px;height:6px;background:var(--dot);border-radius:100%}#dock button{padding:0;width:39px}#scale{font:13px monospace;width:52px!important}
+#hint,#trail{position:absolute;left:50%;transform:translateX(-50%);text-align:center;width:max-content;max-width:95%;color:#627998;font-size:13px}#hint{bottom:calc(4% + 71px);pointer-events:none}#trail{top:4%;display:flex;align-items:center}#trail button{padding:0 8px}
+#panel,#tip,#drawer{display:block;position:absolute;padding:22px;border-radius:24px;background:#ffffffdf;width:296px;right:3%;top:16%;max-height:64%;overflow:auto;z-index:3}#drawer{z-index:6;top:50%;transform:translateY(-50%);width:min(360px,94%)}#tip{pointer-events:none;width:222px;padding:16px;z-index:4}#tip.pinned{pointer-events:auto;cursor:pointer}h2{font-size:21px;letter-spacing:-.5px;margin:10px 0;font-weight:550}p{line-height:1.55;color:#506789}article button,section button{background:#edf3fbbd;margin-top:5px;width:100%;justify-content:space-between;text-align:left}button.dismiss{float:right;width:32px;padding:6px;height:32px;margin:-6px}input{width:100%;accent-color:#2359d5;margin:14px 0} [hidden]{display:none!important}
+#cluster{position:absolute;width:clamp(52px,8vw,104px);aspect-ratio:1;height:auto;transform:translate(-50%,-50%);border-radius:50%;border:1.5px solid var(--status);background:#ff9e1612;box-shadow:0 0 0 6px #ff9e1614}#cluster:after{content:'1';position:absolute;right:0;top:0;background:var(--status);color:white;border-radius:50%;width:22px;line-height:22px}
+@media(max-width:950px){#time,.sub,#tag{display:none}#states{position:static;transform:none}#trail{top:10%;font-size:12px;flex-wrap:wrap;justify-content:center}}
+@media(max-width:720px),(max-height:580px){header{top:16px;left:16px;right:16px}.brand{font-size:17px;gap:6px}.brand svg{width:32px}.row{font-size:12px}nav{top:70px;transform:none;max-height:78dvh}nav:not(.open) button:not(:first-child),nav:not(.open) hr{display:none}footer{bottom:16px;flex-direction:column-reverse;gap:10px}#states button{padding:0 9px;font-size:12px;gap:6px}#hint{bottom:144px;font-size:12px}#panel{top:auto;bottom:134px;max-height:28%;padding:15px;width:94%}#trail{top:66px;left:74px;transform:none;max-width:75%}#trail button{height:26px;padding:0 4px}#back{position:absolute;left:0;top:6px}body:has(#panel:not([hidden])) #hint{display:none}}
+@media(max-height:580px){footer{flex-direction:row;bottom:6px}#hint{display:none}#panel{bottom:66px;width:240px;max-height:55%}}
+#hint{padding:5px 12px;border-radius:16px;background:#f8fbffbd;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);bottom:calc(4% + 65px)}
+@media(max-width:720px){#hint{bottom:139px}#back{position:static}footer:has(#back:not([hidden])){flex-direction:row;justify-content:space-between}}
+@media(max-width:365px){#states button{padding:0 7px}#dock button{width:35px}}
+/* Fixed detail crops embedded in the portfolio. */
+body.still header,body.still footer,body.still nav,body.still #hint,body.still #trail{display:none}
+body.still #panel{width:300px;top:auto;bottom:24px;right:24px;max-height:none;padding:20px;overflow:visible}
+body.still #cluster{width:104px}
+body.still #panel button{font-size:15px}
+body.still #panel p{margin:8px 0 12px}
+body.still #panel h2{margin:8px 0}
+body.still #panel small{font-size:12px}
+body.still #status{font-size:16px}
+body.still.alert header{display:flex;top:24px;right:24px;justify-content:end}
+body.still.alert header>div:first-child{display:none}
+body.still.alert header>div:last-child{background:#ffffffde;padding:12px 18px;border-radius:24px}
+</style>
+<canvas aria-label="Rotating security particle field"></canvas>
+<button id=cluster hidden title="Inspect Finance cluster" onclick="focusAlert()"></button>
+<header><div class=row><div class=brand><svg aria-hidden="true" style="fill:#1859db;stroke:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#1859db" fill-rule="evenodd"><g transform="rotate(-32 24 24)"><path d="M1 24C1 14 15 10 27 10C39 10 47 14 47 21C47 29 35 38 18 38C8 38 1 33 1 24ZM5 23C5 29 12 32 21 32C33 32 44 26 44 21C44 16 37 13 27 13C16 13 5 17 5 23Z"/><path d="M9 23C9 18 19 15 27 15C35 15 40 17 40 21C40 25 30 30 20 30C13 30 9 27 9 23ZM14 22C14 24 17 25 22 25C29 25 36 23 36 21C36 19 32 18 27 18C21 18 14 20 14 22Z"/></g></svg>HALO</div><span class=sub>Security Monitor</span></div><div class=row><span class=light></span><span id=status aria-live=polite>System healthy</span><span id=time></span></div></header>
+<div id=trail></div><nav class=glass></nav><article class=glass id=panel hidden></article><section class=glass id=drawer hidden></section><div id=tip class=glass hidden></div><div id=hint></div>
+<footer><div><button id=back class=glass>Back</button><span id=tag>Simulation</span></div><div id=states class=glass></div><div id=dock class=glass><button id=minus aria-label="Zoom out"></button><button id=scale title="Reset view"></button><button id=plus aria-label="Zoom in"></button><button id=reset title="Reset view (0)" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id=pause></button></div></footer>
+<script>
+const $=q=>document.querySelector(q),c=$('canvas'),g=c.getContext('2d');let step=0,stress=0
+const motionDefaults={speed:.45,wobble:1.65,depthLens:.43}
+let {speed,wobble,depthLens}=motionDefaults
+const entities=[],tau=Math.PI*2,root=node(null,'Organization','6 teams · 36 people · 73 devices')
+function node(parent,name,detail){
+ let n={parent,name,detail,children:[],depth:parent?parent.depth+1:0,id:entities.length,path:parent?parent.path+' / '+name:name}
+ if(parent)parent.children.push(n)
+ entities.push(n);return n
+}
+let finance,maya,session
+;['Finance','Operations','Design','Engineering','Sales','People'].forEach((team,i)=>{
+ let group=node(root,team,'6 people · '+(i?12:13)+' devices')
+ if(!i)finance=group
+ ;['Maya Theo Ava Ian Jo Sam','Ali Rob Ann Li Gia Lee','Kai Rio Ben Mia Max Sol','Noa Bea Eva Vic Ray Ona','Kim Eli Alex Ivo Ada Tom','Ida Dan Fay Ana Ian Jun'][i].split(' ').forEach((name,k)=>{
+ let person=node(group,name+' '+['Chen','Patel','Park','Hart','Reed','Diaz'][(i+k)%6],['Analyst','Lead','Coordinator','Specialist','Associate','Manager'][k]+' · '+team)
+ if(!i&&!k)maya=person
+ ;['Work laptop','Phone',...(person===maya?['Unknown laptop']:[])].forEach((device,j)=>{
+ let code=j===2?'S-0482':'S-'+(1000+i*100+k*2+j),d=node(person,device,code+' · '+(j===2?'New device':'Managed device'))
+ if(j===2)session=d
+ let events=j===2?['09:42:17|New sign-in','09:42:51|18 finance files opened']:['09:30:00|Identity verified','09:41:03|Session active']
+ for(let e of events){let [time,desc]=e.split('|');node(d,desc,time+' · '+code)}
+ })
+ })
+})
+// The simulated guest device joins the network only when the alert fires.
+function children(n){return n===maya&&!step?n.children.slice(0,2):n.children}
+function flagged(n){return step&&step!==4&&[finance,maya,session,...session.children].includes(n)}
+const kind=['Organization','Department','Person','Device','Event']
+function details(n){
+ if(n.depth===1){
+   const devices=n.children.reduce((total,p)=>total+children(p).length,0)
+   const alerts=n.children.filter(flagged).length
+   return n.children.length+' people · '+devices+' devices<br>'+(alerts?alerts+' open alert':'No open alerts')
+ }
+ if(n.depth===2)return n.detail+'<br>'+children(n).length+' devices · '+(flagged(n)?'1 flagged session':'No open alerts')
+ if(n.depth===3)return n.detail+'<br>'+n.children.length+' recorded events'
+ return n.detail
+}
+function preview(n){
+ const action=['','department','profile','device','event'][n.depth]
+ return '<small>'+(flagged(n)?'<i></i>':'')+kind[n.depth]+'</small><h2>'+n.name+'</h2><p>'+details(n)+'</p><small>'+(pinned?'Tap here':'Click')+' to open '+action+'</small>'
+}
+function lineage(n){let path=[];while(n){path.unshift(n);n=n.parent}return path}
+let seed=12,rand=()=> (seed=seed*16807%2147483647)/2147483647
+const points=Array.from({length:23000},(_,i)=>[rand()*6.283,rand()*6.283,(rand()-.5)*(i%7?.055:.64),rand()])
+const people=root.children.flatMap(n=>n.children),tip=$('#tip'),panel=$('#panel'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
+let w,h,r,t=0,view=[1,0,0,0],paused=reduce,level=root,stack=[],scale=1,goal=1,x=0,y=0,tx=0,ty=0,mouse=null,hit=null,pinned=false,drag=null,pointers=new Map(),gap=0,dirty=true
+const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)),close=()=>scale>=1.6||level!==root
+let proximity=null,lightTime=0,settling=false
+const lit=new Set()
+function clear(){proximity=null;follow=false;mouse=hit=null;tip.hidden=true;pinned=false;tip.classList.remove('pinned');dirty=true;c.style.cursor='grab'}
+function bounds(){let b=r*(goal-1)*1.13;tx=clamp(tx,-b,b);ty=clamp(ty,-b,b)}
+// Release velocity in CSS pixels/ms. Direct manipulation stays under the pointer.
+let vx=0,vy=0,sampleTime=0
+// Unit quaternion, applied in screen space so any drag direction remains intuitive.
+function orbitBy(dx,dy){
+ const distance=Math.hypot(dx,dy)
+ if(!distance)return
+ const half=distance*1.18/Math.max(150,r),k=Math.sin(half)/distance
+ const a=Math.cos(half),b=-dy*k,c=dx*k,[q,i,j,l]=view
+ const next=[a*q-b*i-c*j,a*i+b*q+c*l,a*j+c*q-b*l,a*l+b*j-c*i]
+ const len=Math.hypot(...next)
+ view=next.map(n=>n/len);dirty=true
+}
+function rotation([q,i,j,k]){
+ return [1-2*(j*j+k*k),2*(i*j-q*k),2*(i*k+q*j),
+         2*(i*j+q*k),1-2*(i*i+k*k),2*(j*k-q*i),
+         2*(i*k-q*j),2*(j*k+q*i),1-2*(i*i+j*j)]
+}
+function centerY(){return h*(level===root?.442:w<720?.343:.48)}
+function stopGlide(){vx=vy=0}
+function coast(dt){
+ if(!vx&&!vy)return false
+ const orbit=goal<=1.05,tau=orbit?128:112
+ const decay=Math.exp(-dt/tau),travel=tau*(1-decay)
+ if(orbit)orbitBy(vx*travel,vy*travel)
+ else{
+   tx=x+vx*travel;ty=y+vy*travel
+   const nx=tx,ny=ty
+   bounds()
+   if(nx!==tx)vx=0
+   if(ny!==ty)vy=0
+   x=tx;y=ty
+ }
+ vx*=decay;vy*=decay
+ if(Math.hypot(vx,vy)<.008)stopGlide()
+ return true
+}
+function zoom(s,X=w/2,Y=centerY()){stopGlide();clear();let k=clamp(s,1,4.5)/goal;tx=(tx-X+w/2)*k+X-w/2;ty=(ty-Y+centerY())*k+Y-centerY();goal*=k;bounds()}
+function frame(reset=true){stopGlide();clear();goal=1;tx=ty=0;if(reset)view=[1,0,0,0]}
+// Each point keeps its identity, device and event as the projection changes.
+const batches=new Map(entities.map(n=>[n,[]]))
+for(let id=0;id<points.length;id++){
+ const [u,v,j,b]=points[id],offset=(u-5.45+tau)%tau
+ const owner=offset<.34?maya:people[1+Math.floor((offset-.34)/(tau-.34)*35)]
+ const device=owner.children[Math.floor(b*owner.children.length)]
+ const event=device.children[Math.floor(v/tau*device.children.length)]
+ const point={id,u,v,j,b,owner,device,event,X:0,Y:0}
+ for(const n of [root,owner.parent,owner,device,event])batches.get(n).push(point)
+}
+batches.get(root).sort((a,b)=>Number(a.owner===maya)-Number(b.owner===maya))
+
+let transition=null,alertX=0,alertY=0,follow=false
+function prepare(n){stopGlide()
+ if(reduce||paused){transition=null;return}
+ // Capture the actual painted positions, including an interrupted transition.
+ const source=new Map(),outgoing=[],inward=n.depth>level.depth
+ const retained=inward?new Set(batches.get(n)):null
+ for(const p of batches.get(level)){
+   if(!inward||retained.has(p))source.set(p.id,{x:p.X,y:p.Y,size:p.size,alpha:p.alpha,paint:p.paint})
+ }
+ if(inward){
+   for(const layer of layers)for(const p of layer.items){
+     if(!retained.has(p))outgoing.push({x:p.X,y:p.Y,size:p.size,alpha:p.alpha,paint:p.paint})
+   }
+ }
+ transition={source,outgoing,start:performance.now(),inward}
+}
+function focusAlert(){hide();stopGlide()
+ while(stack.length)back()
+ clear();transition=null;draw();goal=2.6;follow=true;track()
+ panel.hidden=false
+ panel.innerHTML='<small><i></i>Unusual sign-in</small><h2>Finance</h2><p>A new device opened 18 files in 34 seconds. Follow the highlighted particles to see whose account was used.</p><button onclick="enter(finance)">Inspect Finance</button><button onclick="frame();ui()">Dismiss</button>'
+}
+function track(){tx=-alertX*r*goal;ty=-alertY*r*goal;bounds()}
+function enter(n){
+ if(n.parent!==level)return;hide()
+ prepare(n);stack.push({level,scale,x,y,view,t});level=n;clear();scale=goal=1;x=y=tx=ty=0;view=[1,0,0,0];ui()
+
+}
+function back(){if(!stack.length){frame();ui();return}let a=stack.pop();prepare(a.level);level=a.level;scale=goal=a.scale;x=tx=a.x;y=ty=a.y;view=a.view;t=a.t;clear();ui()}
+function ui(){
+ panel.scrollTop=0
+ let path=stack.map(a=>a.level).concat(level)
+ $('#trail').innerHTML=level===root?'':path.map((n,i)=>'<button onclick="restore('+i+')">'+(n===root?'Overview':n.name)+'</button>').join(' / ')
+ $('#back').hidden=level===root;$('#tag').hidden=level!==root
+ $('#states').hidden=level!==root; $('#tag').textContent='Simulation'
+ panel.hidden=level===root
+ panel.innerHTML='<small>'+kind[level.depth]+'</small><h2>'+level.name+'</h2><p>'+details(level)+'</p>'+children(level).map(n=>'<button onclick="enter(entities['+n.id+'])">'+(flagged(n)?'<i></i>':'')+n.name+'</button>').join('')
+ if(level.depth===4&&flagged(level))panel.innerHTML+='<button onclick="openTab(7)">Ask HALO Assistant</button><button onclick="severity(0)">Simulate recovery</button>'
+ $('#pause').innerHTML=icon(paused?15:14);$('#pause').setAttribute('aria-label',paused?'Resume motion':'Pause motion')
+ dirty=true
+}
+function restore(i){
+ if(i>=stack.length)return
+ stack.length=i+1
+ back()
+}
+$('#back').onclick=back;$('#scale').onclick=()=>{frame();ui()};$('#plus').onclick=()=>zoom(goal*1.45);$('#minus').onclick=()=>zoom(goal/1.45)
+$('#pause').onclick=()=>{transition=null;stopGlide();proximity=null;paused=!paused;ui()}
+onkeydown=e=>{if(e.key==='Escape'&&!drawer.hidden){hide();return}if(e.target.tagName==='INPUT')return;const arrows={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowRight:[1,0],ArrowLeft:[-1,0]}
+ if(arrows[e.key]&&drawer.hidden){e.preventDefault();clear();stopGlide();orbitBy(...arrows[e.key].map(v=>v*r*.08));return}
+ if(e.key==='0'){frame();ui()}
+ if(e.key==='Escape')back();if(e.key==='+'||e.key==='=')zoom(goal*1.35);if(e.key==='-')zoom(goal/1.35)}
+c.onwheel=e=>{e.preventDefault();zoom(goal*Math.exp(-e.deltaY*(e.ctrlKey?.012:e.deltaMode?.04:.0018)),e.clientX,e.clientY)}
+c.onpointerdown=e=>{proximity=null;
+ stopGlide();sampleTime=e.timeStamp
+ if(!pointers.size){follow=false;goal=scale;tx=x;ty=y}
+ pointers.set(e.pointerId,e);c.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,moved:pointers.size>1};gap=0}
+c.onpointermove=e=>{
+ let X=e.clientX,Y=e.clientY
+ if(!drag){
+   if(e.pointerType==='mouse'||e.pointerType==='pen'){
+     if(!paused&&!reduce)proximity=[X,Y]
+     if(e.pointerType==='mouse'&&(close()||goal>=1.6)){stopGlide();mouse=[X,Y]}
+     dirty=true
+   }
+   return
+ }
+ pointers.set(e.pointerId,e)
+ if(pointers.size===2){let [a,b]=[...pointers.values()],v=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(gap)zoom(goal*v/gap,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2);gap=v;return}
+ let dx=X-drag.x,dy=Y-drag.y
+ if(drag.moved||Math.hypot(dx,dy)>4){
+   const dt=Math.max(6,e.timeStamp-sampleTime),blend=1-Math.exp(-dt/32)
+   sampleTime=e.timeStamp
+   if(!reduce&&!paused){
+     vx+=(dx/dt-vx)*blend
+     vy+=((dy/dt)-vy)*blend
+   }
+   clear();drag={x:X,y:Y,moved:true}
+   if(goal<=1.05)orbitBy(dx,dy)
+   else{tx+=dx;ty+=dy;bounds();x=tx;y=ty}
+ }
+}
+c.onpointerleave=()=>{if(!pinned&&!drag)clear()}
+c.onpointercancel=()=>{stopGlide();drag=null;pointers.clear();clear()}
+c.onpointerup=e=>{
+ pointers.delete(e.pointerId)
+ if(pointers.size){stopGlide();sampleTime=e.timeStamp;let a=[...pointers.values()][0];drag={x:a.clientX,y:a.clientY,moved:true};return}
+ let click=drag&&!drag.moved;drag=null
+ const age=Math.max(0,e.timeStamp-sampleTime)
+ if(click||paused||reduce||age>85||transition)stopGlide()
+ else{
+   const speed=Math.hypot(vx,vy)
+   const gain=Math.min(.72,(scale<=1.05?.32:.68)/Math.max(.001,speed))*Math.exp(-age/40)
+   vx*=gain;vy*=gain
+ }
+ if(!click||transition)return
+ if(!close()){zoom(2.35,e.clientX,e.clientY);return}
+ let old=hit;mouse=[e.clientX,e.clientY];draw()
+ if(!hit){clear();return}
+ if(e.pointerType==='touch'&&(!pinned||old?.n!==hit.n)){pinned=true;tip.classList.add("pinned");tip.hidden=true;dirty=true;return}
+ enter(hit.n)
+}
+// Precompute cool air haze and a soft square footprint for distant points.
+const layers=Array.from({length:64},(_,i)=>{
+ const near=i/63,air=(1-near)**1.65
+ const inks=[[5,39,117],[14,78,229],[0,147,196],[245,117,4],[213,31,61]]
+ const paints=inks.map((ink,k)=>{
+   const fog=air*(k>=3?.35:.74)
+   const color='rgb('+ink.map((v,j)=>Math.round(v+([183,221,255][j]-v)*fog)).join(',')+')'
+   return {color}
+ })
+ return {paints,items:[]}
+})
+function ease(v){
+ v=clamp(v,0,1)
+ return v*v*v*(10+v*(-15+6*v))
+}
+function paintSample(paint,u,v,s,alpha){
+ g.globalAlpha=clamp(alpha,0,1)
+ g.fillStyle=paint.color;g.fillRect(u,v,s,s)
+}
+// Connect sparse samples in path order only within a single strand.
+function traceStrands(batch,opacity,cx,cy){
+ if(level.depth<3||opacity<=0)return
+ const lanes=level.depth===3?7:5
+ if(!batch.strands){
+   batch.strands=Array.from({length:lanes},()=>[])
+   for(const p of batch)batch.strands[(p.id*37)%lanes].push(p)
+   for(const strand of batch.strands)strand.sort((a,b)=>a.span-b.span)
+ }
+ g.lineWidth=.7
+ for(const strand of batch.strands){
+   g.beginPath()
+   for(let i=0;i<strand.length;i++){
+     const p=strand[i],q=strand[(i+1)%strand.length]
+     if((q.span-p.span+1)%1>.09||p===hit?.point||q===hit?.point)continue
+     g.moveTo(p.X-cx+p.size/2,p.Y-cy+p.size/2)
+     g.lineTo(q.X-cx+q.size/2,q.Y-cy+q.size/2)
+   }
+   g.globalAlpha=opacity*(level.depth===4?.24:.14)
+   g.strokeStyle=flagged(level)?'#dc670e':'#2464b7'
+   g.stroke()
+ }
+ g.globalAlpha=1
+}
+function draw(){
+ const nearby=[]
+ const hover=proximity&&!drag&&!transition&&!paused&&!reduce&&!vx&&!vy&&Math.abs(goal-scale)<.025
+ const stamp=performance.now(),delta=Math.min(55,stamp-lightTime)
+ lightTime=stamp
+ let d=Math.min(devicePixelRatio,2),R=r*scale,cx=w/2+x,cy=centerY()+y
+ g.setTransform(d,0,0,d,cx*d,cy*d);g.clearRect(-cx,-cy,w,h)
+ let {sin,cos}=Math,a=.25*sin(t*.7),ca=cos(a),sa=sin(a),best=21*21,found=null,sub=level!==root&&level.children.length
+ // Keep the inspected sample under the pointer while other points flow past.
+ const held=hit&&mouse&&!transition&&Math.hypot(mouse[0]-hit.mx,mouse[1]-hit.my)<6
+ if(held)found={...hit,U:hit.screenX-cx,V:hit.screenY-cy}
+ const batch=batches.get(level)
+ const phase=transition?clamp((performance.now()-transition.start)/780,0,1):1
+ // Clear visual space before the selected points unfold. Reverse on return.
+ const mix=transition?.inward?ease((phase-.09)/.91):ease(phase/.91)
+ const context=transition?.inward?1-ease(phase/.48):ease((phase-.52)/.48)
+ if(transition?.inward&&context>0){
+   for(const p of transition.outgoing)paintSample(p.paint,p.x-cx,p.y-cy,p.size,p.alpha*context)
+ }
+ if(phase===1)transition=null
+ let ax=0,ay=0,ac=0
+ const [xx0,xy,xz,yx,yy0,yz,zx,zy,zz0]=rotation(view)
+ const lens=level===root?depthLens:depthLens*.76
+ const tilt=.99+.09*wobble*sin(t*.66),roll=-.16+.083*wobble*sin(t*.51)
+ // Estimate the projected center from the ring normal. Balance the near rim
+ // without flattening the actual perspective or shifting the inspection target.
+ const nx=sin(roll)*sin(tilt),ny=-cos(roll)*sin(tilt),nz=cos(tilt)
+ const normalX=xx0*nx+xy*ny+xz*nz,normalY=yx*nx+yy0*ny+yz*nz,normalZ=zx*nx+zy*ny+zz0*nz
+ const centerOffset=level===root?.76*lens*normalZ*(1-stress*stress):0
+ const fitY=.83*Math.sqrt(Math.max(0,1-normalY*normalY))+.19
+ const fitView=level===root?Math.min(1,h*.355/(r*fitY))*(1-.095*stress):1
+ for(const layer of layers)layer.items.length=0
+ for(const point of batch){
+ if(!step&&point.device===session&&level===maya){point.alpha=0;continue}
+ const {u,v,j,b,id,owner,device,event}=point
+ let X,Y,D,n,hot
+ if(level===root){
+   // Same surface, projection and time for healthy and flagged points.
+   const u1=u+t*.46
+   const tube=.177+j*.86,phi=v+t*.84+2*u
+   const ring=.83+tube*cos(phi),xx=ring*cos(u1),yy=ring*sin(u1),zz=tube*sin(phi)
+   const plane=yy*cos(tilt)-zz*sin(tilt)
+   const A=xx*cos(roll)-plane*sin(roll),B=xx*sin(roll)+plane*cos(roll),C=yy*sin(tilt)+zz*cos(tilt)
+   if(stress===0){X=A;Y=B;D=C}else{
+   const f=v+2*u+t*.38,q=.67+(.29+.08*sin(3*u+t))*cos(f)+j+.08*sin(4*u+t*.6)
+   const px=q*cos(u1),py=q*sin(u1),pz=.35*sin(f)+.29*sin(2*u+t*.45)+j,Z=pz*ca-px*sa
+   X=px*ca+pz*sa;Y=py*.8-Z*.6;D=py*.6+Z*.8
+   const m=stress*stress,local=Math.exp(-12*(1-cos(u-5.62)))*stress*(1-stress)*.7
+   X=A+(X-A)*m+A*local;Y=B+(Y-B)*m-local;D=C+(D-C)*m}
+   n=owner.parent;hot=step&&owner===maya
+
+ }else{
+   // Map the wave to a closed path, keeping related samples in adjacent arcs.
+   const depth=level.depth
+   const span=depth===1?((owner.parent.children.indexOf(owner)+1)%owner.parent.children.length+b)/owner.parent.children.length:
+     depth===2?((device===session?1:device===maya.children[1]?2:owner.children.indexOf(device))+v/tau)/owner.children.length:
+     depth===3?v/tau:(id*.618034)%1
+   point.span=span
+   const u0=tau*span-2.28
+   const count=[0,17,11,7,5][depth]
+   const lane=2*((id*37)%count)/(count-1)-1
+   // Integer harmonics meet at the seam. Sparse levels get tighter folds.
+   const folds=depth+1,phase=folds*u0-.55*t
+   const twist=depth*u0+.38*t+.5*lane
+   const band=(.208-.025*depth)*lane
+   const radius=.674+(.054+.018*depth)*sin(phase)+.033*cos(3*u0+.32*t)
+     +band*cos(twist)+.035*lane+j*.09
+   const lift=(.10+.024*depth)*cos(phase)+band*sin(twist)+.044*sin(2*u0+t*.4)
+   const az=u0+.10*sin(.46*t)
+   const tilt=.56+.16*sin(.42*t)
+   const front=radius*sin(az)
+   const fit=w<860?.86:1
+   X=fit*radius*cos(az)
+   Y=fit*(front*cos(tilt)-lift*sin(tilt))
+   D=front*sin(tilt)+lift*cos(tilt)
+   n=depth===1?owner:depth===2?device:event;hot=flagged(n)
+ }
+ // Project the same coordinates for drawing, picking and alert tracking.
+ const projectedX=xx0*X+xy*Y+xz*D,projectedY=yx*X+yy0*Y+yz*D
+ D=zx*X+zy*Y+zz0*D
+ const perspective=1/(1-D*lens)
+ X=fitView*(projectedX*perspective+centerOffset*normalX)
+ Y=fitView*(projectedY*perspective+centerOffset*normalY)
+ if(hot&&level===root){ax+=X;ay+=Y;ac++}
+ let U=X*R,V=Y*R,fade=1
+ const start=transition?.source.get(id)
+ if(start){
+   U+=(start.x-cx-U)*(1-mix)
+   V+=(start.y-cy-V)*(1-mix)
+ }else if(transition)fade=context
+ if(held&&point===hit.point){
+   point.X=hit.screenX-point.size/2;point.Y=hit.screenY-point.size/2
+   layers[63].items.push(point)
+   continue
+ }
+ point.X=U+cx;point.Y=V+cy
+ if(level.depth<3&&(U+cx< -12||V+cy< -12||U+cx>w||V+cy>h))continue
+ const near=clamp(.5+D*.59,0,1)
+ const layer=layers[Math.round(near*63)]
+ const grain=level===root?b:(id*.754877666)%1
+ const size=(.7+grain*1.06)*(.77+.59*near)*perspective*Math.max(.65,r/305)*Math.pow(scale,.78)*(level===root?1:level.depth===1?1.08:1.20+.13*level.depth)
+ point.size=start?.size?start.size+(size-start.size)*mix:size
+ const opacity=fade*(hot?.63+.35*near:.33+.56*near+.1*b)
+ point.alpha=start?.paint?start.alpha+(opacity-start.alpha)*mix:opacity
+ point.paint=layer.paints[hot?(step===3?4:3):grain<.17?2:near>.53+(grain-.5)*.48?0:1]
+ layer.items.push(point)
+ // Rank individual points in screen space. Never offset their positions or hit boxes.
+ if(hover){
+   const dx=point.X+size/2-proximity[0],dy=point.Y+size/2-proximity[1]
+   const score=(dx*dx+dy*dy)/(0.55+near)
+   if(score<2500&&(nearby.length<4||score<nearby[3].score)){
+     point.score=score;point.warm=hot
+     nearby.push(point);nearby.sort((a,b)=>a.score-b.score)
+     if(nearby.length>4)nearby.pop()
+   }
+ }
+ if(level.children.length&&!held&&mouse&&close()&&!transition&&Math.abs(goal-scale)<.025){
+   const dist=Math.max(0,Math.abs(point.X+size/2-mouse[0])-size/2)**2+Math.max(0,Math.abs(point.Y+size/2-mouse[1])-size/2)**2
+   const score=hot&&dist<36?dist-36:dist
+   if(score<best){best=score;found={n,U:U+size/2,V:V+size/2,hot,point,mx:mouse[0],my:mouse[1],screenX:point.X+size/2,screenY:point.Y+size/2}}
+ }
+ }
+ settling=false
+ for(const p of lit)p.target=0
+ nearby.forEach((p,i)=>{
+   p.target=Math.exp(-p.score/760)*(1-i*.17)
+   lit.add(p)
+ })
+ for(const p of lit){
+   const old=p.light||0
+   const blend=1-Math.exp(-delta/(p.target>old?72:112))
+   p.light=paused||reduce||transition?0:old+(p.target-old)*blend
+   if(p.light<.008&&(!p.target||paused||reduce||transition)){lit.delete(p);p.light=0}
+   else if(Math.abs(p.target-p.light)>.008)settling=true
+ }
+ traceStrands(batch,mix,cx,cy)
+ // Composite back to front so nearby folds occlude distant ones.
+ for(const layer of layers){
+   for(const p of layer.items){
+     const s=p.size,u=p.X-cx,v=p.Y-cy
+     const oldPaint=transition?.source.get(p.id)?.paint
+     if(oldPaint&&oldPaint!==p.paint){
+       paintSample(oldPaint,u,v,s,p.alpha*(1-mix))
+       paintSample(p.paint,u,v,s,p.alpha*mix)
+     }else paintSample(p.paint,u,v,s,p.alpha)
+     if(p.light){
+       const spread=p.light*Math.min(1.35,.45+s*.23)
+       g.fillStyle=p.warm?'#ff9a25':'#00b8f3'
+       g.globalAlpha=p.light*.87
+       g.fillRect(u-spread,v-spread,s+2*spread,s+2*spread)
+     }
+   }
+ }
+ if(ac){alertX=ax/ac;alertY=ay/ac}
+ const ringBtn=$('#cluster')
+ ringBtn.hidden=!step||level!==root||(!still&&close())||!!transition
+ if(!ringBtn.hidden){ringBtn.style.left=clamp(cx+alertX*R,35,w-35)+'px';ringBtn.style.top=clamp(cy+alertY*R,40,h-40)+'px'}
+ g.globalAlpha=1
+ if(found){
+ let {n,U,V,hot}=found
+ g.beginPath();g.arc(U,V,11,0,7);g.strokeStyle='white';g.lineWidth=4;g.stroke();g.strokeStyle=hot?'#b35800':'#163b6a';g.lineWidth=1.5;g.stroke()
+ if(n!==hit?.n||tip.hidden)tip.innerHTML=preview(n)
+ tip.hidden=false;tip.style.left=clamp(U+cx+(U+cx>w-255?-242:21),6,w-228)+'px';tip.style.top=clamp(V+cy-65,8,h-tip.offsetHeight-8)+'px'
+ }else tip.hidden=true
+ hit=found;c.style.cursor=hit?'pointer':drag?'grabbing':'grab'
+ const readout=scale.toFixed(1)+'×';if($('#scale').textContent!==readout)$('#scale').textContent=readout
+ const hint=close()?(level.depth===4?'Use Back to return': (matchMedia('(pointer:coarse)').matches?'Tap to preview ':'Hover to preview ')+['departments','people','devices','events'][level.depth]+(matchMedia('(pointer:coarse)').matches?' · Tap again to inspect':' · Click to inspect')+(scale>1.05?' · Drag to pan':'')):scale>1.05?'Drag to pan · Zoom closer to inspect':step?'Select the marked cluster to investigate':'Drag in any direction · Scroll or pinch to zoom'
+ if($('#hint').textContent!==hint)$('#hint').textContent=hint
+}
+window.addEventListener("blur",()=>{stopGlide();drag=null;pointers.clear();clear()})
+function resize(){stopGlide();w=innerWidth;h=innerHeight;r=Math.min(w*(w<720?.425:.378),h*.423);let d=Math.min(devicePixelRatio,2);c.width=w*d;c.height=h*d;bounds();clear()}
+let last=0,flowRate=1
+function loop(now){
+ let dt=Math.min(150,now-last),k=reduce||paused?1:1-Math.exp(-dt/(pointers.size>1?32:follow?65:94))
+ if(dt>15){
+ const target=[0,.31,.64,1][step]
+ if(stress!==target){stress+=(target-stress)*(paused||reduce?1:1-Math.exp(-dt/480));if(Math.abs(stress-target)<.001)stress=target;dirty=true}
+ last=now
+ if(!drag&&!paused&&!reduce&&coast(dt))dirty=true
+ if(follow&&level===root&&!hit)track()
+ let moving=Math.abs(goal-scale)>.0005||Math.abs(tx-x)+Math.abs(ty-y)>.1
+ if(moving){scale+=(goal-scale)*k;x+=(tx-x)*k;y+=(ty-y)*k}
+ else{scale=goal;x=tx;y=ty}
+ let animate=!paused&&!drag&&(!hit||!reduce)
+ if(animate){
+   flowRate+=((hit?.24:1)-flowRate)*(1-Math.exp(-dt/(hit?135:280)))
+   t+=dt*.00056*speed*flowRate/scale
+ }
+ if(animate||dirty||moving||transition||settling){draw();dirty=false}
+ }
+ requestAnimationFrame(loop)
+}
+const paths=[
+'M4 7h16M4 12h12M4 17h16',
+'M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 8-8',
+'M4 17h16l-2-3V9a6 6 0 0 0-12 0v5zM10 20q2 2 4 0',
+'M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM9 12l2 2 4-5',
+'M9 3h6v5H9zM2 16h6v5H2zM16 16h6v5h-6zM12 8v4m-7 4v-4h14v4',
+'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0',
+'M3 4h18v13H3zM8 21h8m-4-4v4',
+'M10 4Q9 12 2 13q7 1 8 9 1-8 8-9-7-1-8-9ZM19 2v6m-3-3h6',
+'M5 20v-7m7 7V4m7 16V9',
+'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4 3l-1 2m0 3h.01',
+'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+'M5 12h14','M5 12h14M12 5v14','M6 6l12 12M6 18 18 6','M9 6v12m6-12v12','M6 4l13 8-13 8z','M4 12h16m-9-7-7 7 7 7','M5 9V4h5m4 0h5v5M5 15v5h5m4 0h5v-5']
+const icon=i=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[i]+'"/></svg>'
+const nav=$('nav'),drawer=$('#drawer'),labels=['Menu','Live monitor','Alerts','Incidents','Network','Identities','Endpoints','HALO Assistant','Reports','System guide','Motion settings']
+const nb=i=>'<button title="'+labels[i]+'" onclick="openTab('+i+')">'+icon(i)+'<span>'+labels[i]+'</span></button>'
+nav.innerHTML=labels.map((_,i)=>([1,7,9].includes(i)?'<hr>':'')+nb(i)).join('')+'<div id=quick>'+[7,2,9].map(nb).join('')+'</div>'
+const names=['Healthy','Elevated','High','Critical'],colors=['#0aa780','#dfa022','#f17422','#db3650']
+$('#states').innerHTML=names.map((n,i)=>'<button style="--dot:'+colors[i]+'" onclick="severity('+i+')">'+n+'</button>').join('')
+$('#reset').onclick=()=>{frame();ui()}
+$('#minus').innerHTML=icon(11);$('#plus').innerHTML=icon(12);$('#back').innerHTML=icon(16)
+tip.onclick=()=>{if(hit)enter(hit.n)}
+function clock(){$('#time').textContent=new Date().toTimeString().slice(0,8)}
+const still=window.parent!==window && ['#alert','#identity','#event'].includes(location.hash)
+if(!still){clock();setInterval(clock,1000)}
+function hide(){drawer.hidden=true;nav.classList.remove('open');nav.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('current',j===1))}
+function home(){hide();restore(0);frame();ui()}
+function severity(i){
+ hide();restore(0);frame(false);ui();step=i;document.body.style.setProperty('--status',colors[i]);$('#status').textContent=i?names[i]+' risk':'System healthy'
+ $('#states').querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('current',i===j);b.setAttribute('aria-pressed',i===j)})
+}
+function jump(id){home();const target=entities[id];lineage(target).slice(1).forEach(enter)}
+const action=(label,cmd)=>'<button onclick="'+cmd+'">'+label+'</button>'
+function openTab(i){
+ if(!i){drawer.hidden=true;nav.classList.toggle('open');return}
+ if(i===1){home();return}
+ clear();hide();nav.children[0].blur();nav.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('current',j===i))
+ const alertText=step?'A new laptop signed in as Maya Chen and opened 18 Finance files within 34 seconds.':'No open alerts. Switch to Elevated to simulate an unusual sign-in.'
+ const review=step?action('Inspect Finance','hide();focusAlert()')+action('Simulate recovery','severity(0)'):action('Simulate alert','severity(1)')
+ const list=nodes=>nodes.map(n=>action((flagged(n)?'<i></i>':'')+(n.depth===3?n.parent.name+' · ':'')+n.name,'jump('+n.id+')')).join('')
+ let body=''
+ if(i===2||i===3)body='<p>'+alertText+'</p>'+review
+ if(i===4)body='<p>6 departments · 36 identities</p>'+list(root.children)
+ if(i===5||i===6)body='<input type=search placeholder="Filter by name" aria-label="Filter by name" oninput="filterList(this)"><div>'+list(i===5?people:people.flatMap(children))+'</div>'
+ if(i===7)body='<small>Scripted guidance</small><p>'+level.name+' · '+names[step]+'</p><p>'+((level===root||flagged(level))?alertText:'No alert in this selection. '+alertText)+'</p>'+action('What should I check?','guide()')+'<p id=answer></p>'+review
+ if(i===8)body='<p>Current simulation snapshot</p><p>6 departments<br>36 identities<br>'+(72+Number(!!step))+' endpoints<br>'+Number(!!step)+' open incidents</p>'+action('Export CSV','report()')
+ if(i===9)body='<p>The ring shows activity across six departments. A smooth orbit indicates a healthy system.</p><p>Change severity at the bottom. Select the outlined cluster, then Inspect Finance. Follow the colored dots through the identity, device and events.</p><p>Zoom to pick individual particles. Tap a preview to open it. Use Back to retrace your steps.</p>'+action('Try a high alert','severity(2)')
+ if(i===10)body='<label>Rotation speed<input type=range min=".2" max="2" step=".05" value="'+speed+'" oninput="speed=+this.value"></label><label>Wobble<input type=range min="0" max="2" step=".05" value="'+wobble+'" oninput="wobble=+this.value;dirty=true"></label><label>Perspective<input type=range min=".08" max=".43" step=".01" value="'+depthLens+'" oninput="depthLens=+this.value;dirty=true"></label><p>Drag to orbit. When zoomed in, drag to pan. Use the arrow keys to rotate at any zoom.</p>'+action('Reset view','frame();ui();hide()')+action('Restore defaults','({speed,wobble,depthLens}=motionDefaults);dirty=true;openTab(10)')
+ drawer.innerHTML='<button class=dismiss aria-label="Close" onclick="hide()">'+icon(13)+'</button><small>Simulation</small><h2>'+labels[i]+'</h2>'+body
+ drawer.hidden=false;drawer.scrollTop=0
+}
+function guide(){$('#answer').textContent=step?'Review session S-0482 on the unknown laptop. Compare the two event times and confirm the device with Maya. The file activity alone cannot establish intent.':'Zoom into any department to review identities and their managed devices.'}
+function filterList(el){for(let b of el.nextElementSibling.children)b.hidden=!b.textContent.toLowerCase().includes(el.value.toLowerCase())}
+function report(){let a=document.createElement('a');a.download='HALO-simulation.csv';a.href=URL.createObjectURL(new Blob(['Department,Identity,Device,Flagged\n'+people.flatMap(children).map(d=>[d.parent.parent.name,d.parent.name,d.name,!!flagged(d)].join(',')).join('\n')],{type:'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+c.addEventListener('pointerdown',hide)
+severity(0)
+
+if(still){
+ // Use the actual monitor states without running three extra animation loops.
+ const scene=location.hash.slice(1)
+ document.body.classList.add('still',scene)
+ paused=true
+ severity(2);stress=.64
+ if(scene!=='alert')jump(scene==='identity'?maya.id:session.children[1].id)
+ function renderStill(){
+   resize();t=scene==='alert'?4.5:2
+   scale=goal=scene==='alert'?2.25:scene==='identity'?1.65:1.4
+   x=y=0
+   draw()
+   if(scene==='alert'){
+     x=w*.43-w/2-alertX*r*scale
+     y=h*.51-centerY()-alertY*r*scale
+     draw()
+     $('#cluster').hidden=false
+   }else{
+     x=-54;y=scene==='identity'?0:-8;draw()
+   }
+ }
+ onresize=renderStill;renderStill()
+}else{
+ onresize=resize;resize();ui();draw();requestAnimationFrame(loop)
+}
+</script></html>

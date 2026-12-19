@@ -1,18 +1,20 @@
+import { HaloDetail } from "./HaloHero";
+
 type ProgressStep = { title: string; description: string };
 
 const progression: Record<string, ProgressStep[]> = {
   field: [
     {
-      title: "Keep the alert in motion",
-      description: "The amber particles move with the rest of the field so the alert stays connected to the department it affects.",
+      title: "Spot the alert",
+      description: "The ring distorts as risk rises. A circle follows the affected cluster so the analyst can select it while the particles move.",
     },
     {
-      title: "Change the question at each scale",
-      description: "The first preview shows a department’s people, devices, and alerts. Each step reveals a narrower view until the two events on the unknown laptop explain the warning.",
+      title: "Find the unfamiliar device",
+      description: "The alert leads to Maya Chen in Finance. Her device list flags an unknown laptop alongside her work laptop and phone.",
     },
     {
-      title: "Keep a way back",
-      description: "Selected particles unfold as their neighbors fade. Going back restores the previous angle and zoom so the investigator can pick up where they left off.",
+      title: "Inspect the activity",
+      description: "The new laptop opened 18 finance files just 34 seconds after sign-in. The analyst can review the event and ask HALO for context.",
     },
   ],
   signal: [
@@ -57,6 +59,7 @@ export function ProjectProgression({ slug }: { slug: string }) {
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         {steps.map((step, index) => (
           <div key={step.title}>
+            {slug === "field" ? <HaloDetail scene={["alert", "identity", "event"][index]} label={step.title} /> : null}
             <span className="text-[11px] font-mono text-neutral-400">0{index + 1}</span>
             <h3 className="mt-2 text-[15px] font-semibold text-neutral-100">{step.title}</h3>
             <p className={`mt-2 text-[14px] leading-[1.7143] text-neutral-300 ${slug === "signal" ? "max-w-[70ch]" : ""}`}>{step.description}</p>

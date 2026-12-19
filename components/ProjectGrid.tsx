@@ -1,6 +1,7 @@
 // components/ProjectGrid.tsx
 "use client";
 
+import { HaloPreview } from "./HaloPreview";
 import Image from "next/image";
 import { projects } from "@/lib/projects";
 import { LogoCube } from "@/components/LogoCube";
@@ -40,7 +41,9 @@ export function ProjectGrid({ onSelect }: ProjectGridProps) {
           }}
         >
           <div className="relative aspect-[16/10] bg-black overflow-hidden border-b border-neutral-800/90">
-            {project.tileComponent === "LogoCube" ? (
+            {project.slug === "field" ? (
+              <HaloPreview />
+            ) : project.tileComponent === "LogoCube" ? (
               <div className="absolute inset-0 flex items-center justify-center">
                 <LogoCube
                   size={360}

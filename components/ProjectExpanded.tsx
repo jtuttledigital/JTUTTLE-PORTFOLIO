@@ -1,6 +1,7 @@
 // components/ProjectExpanded.tsx
 "use client";
 
+import { HaloHero } from "./HaloHero";
 import Image from "next/image";
 import Link from "next/link";
 import type { Project, ProjectMedia, ProjectFact } from "@/lib/projects";
@@ -116,7 +117,7 @@ export function ProjectExpanded({
         <LayoutGrid mdCols={12} pxClassName={RAIL_X_PADDING_CLASS} className="pt-5">
           <div className="md:col-span-12">
             <div className={["w-full", heroClass].join(" ")}>
-              <div className="flex w-full min-h-[380px] md:min-h-[680px] items-center justify-center rounded-xl border border-neutral-800/90 bg-panel">
+              <div className="flex w-full min-h-[380px] md:min-h-[680px] items-center justify-center overflow-hidden rounded-xl border border-neutral-800/90 bg-panel">
                 <LogoCube
                   size={650}
                   responsive
@@ -150,6 +151,12 @@ export function ProjectExpanded({
                 </video>
               </div>
             </div>
+          </div>
+        </LayoutGrid>
+      ) : project.slug === "field" ? (
+        <LayoutGrid mdCols={12} pxClassName={RAIL_X_PADDING_CLASS} className="pt-5">
+          <div className="md:col-span-12">
+            <div className="project-hero-media-wrap overflow-hidden rounded-xl"><HaloHero /></div>
           </div>
         </LayoutGrid>
       ) : project.heroImage ? (
@@ -206,6 +213,9 @@ export function ProjectExpanded({
             <p className="mt-5 text-[15px] leading-[1.8667] text-neutral-200 max-w-[70ch]">
               {project.description}
             </p>
+            {project.slug === "field" ? (
+              <p className="mt-3 text-[12px] leading-relaxed text-neutral-400">The AI-generated HALO mark is a placeholder for this prototype.</p>
+            ) : null}
             {isSignal ? <p className="mt-4 text-[12px] leading-relaxed text-neutral-400">Public demo: scripted conversation, without a microphone or API key.</p> : null}
           </div>
 

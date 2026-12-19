@@ -37,7 +37,7 @@ body.still.alert header>div:last-child{background:#ffffffde;padding:12px 18px;bo
 <footer><div><button id=back class=glass>Back</button><span id=tag>Simulation</span></div><div id=states class=glass></div><div id=dock class=glass><button id=minus aria-label="Zoom out"></button><button id=scale title="Reset view"></button><button id=plus aria-label="Zoom in"></button><button id=reset title="Reset view (0)" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id=pause></button></div></footer>
 <script>
 const $=q=>document.querySelector(q),c=$('canvas'),g=c.getContext('2d');let step=0,stress=0
-const motionDefaults={speed:.45,wobble:1.65,depthLens:.43}
+const motionDefaults={speed:.45,wobble:1,depthLens:.32}
 let {speed,wobble,depthLens}=motionDefaults
 const entities=[],tau=Math.PI*2,root=node(null,'Organization','6 teams · 36 people · 73 devices')
 function node(parent,name,detail){

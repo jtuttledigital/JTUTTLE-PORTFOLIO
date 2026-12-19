@@ -127,8 +127,8 @@ The monitor and its embedded hero read `motionDefaults` in `public/halo.html`. I
 | Motion setting | Runtime variable | Default |
 | --- | --- | ---: |
 | Rotation speed | `speed` | 0.45 |
-| Wobble | `wobble` | 1.65 |
-| Perspective | `depthLens` | 0.43 |
+| Wobble | `wobble` | 1.00 |
+| Perspective | `depthLens` | 0.32 |
 
 The grid tile uses a separate canvas in `components/HaloPreview.tsx`. The three supporting images come from the monitor's embedded alert, identity and event scenes.
 

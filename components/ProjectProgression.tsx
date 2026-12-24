@@ -5,16 +5,16 @@ type ProgressStep = { title: string; description: string };
 const progression: Record<string, ProgressStep[]> = {
   field: [
     {
-      title: "Spot the alert",
-      description: "The ring distorts as risk rises. A circle follows the affected cluster so the analyst can select it while the particles move.",
+      title: "Detection",
+      description: "A sign-in from an unfamiliar laptop distorts the ring. A marker stays with the Finance cluster as it moves.",
     },
     {
-      title: "Find the unfamiliar device",
-      description: "The alert leads to Maya Chen in Finance. Her device list flags an unknown laptop alongside her work laptop and phone.",
+      title: "Investigation",
+      description: "The laptop opened 18 files in 34 seconds. Three agents connect that activity to Maya Chen’s session and flag a match in a threat report.",
     },
     {
-      title: "Inspect the activity",
-      description: "The new laptop opened 18 finance files just 34 seconds after sign-in. The analyst can review the event and ask HALO for context.",
+      title: "Human approval",
+      description: "The analyst can block this session or keep monitoring. Maya’s work laptop and phone retain access either way.",
     },
   ],
   signal: [
@@ -59,7 +59,7 @@ export function ProjectProgression({ slug }: { slug: string }) {
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         {steps.map((step, index) => (
           <div key={step.title}>
-            {slug === "field" ? <HaloDetail scene={["alert", "identity", "event"][index]} label={step.title} /> : null}
+            {slug === "field" ? <HaloDetail scene={["alert", "investigation", "approval"][index]} label={step.title} /> : null}
             <span className="text-[11px] font-mono text-neutral-400">0{index + 1}</span>
             <h3 className="mt-2 text-[15px] font-semibold text-neutral-100">{step.title}</h3>
             <p className={`mt-2 text-[14px] leading-[1.7143] text-neutral-300 ${slug === "signal" ? "max-w-[70ch]" : ""}`}>{step.description}</p>

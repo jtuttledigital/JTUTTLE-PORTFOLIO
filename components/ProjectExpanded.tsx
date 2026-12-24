@@ -210,12 +210,11 @@ export function ProjectExpanded({
             <h2 className="text-[11px] font-mono tracking-[0.25em] meta-kicker">
               DESCRIPTION
             </h2>
-            <p className="mt-5 text-[15px] leading-[1.8667] text-neutral-200 max-w-[70ch]">
-              {project.description}
-            </p>
-            {project.slug === "field" ? (
-              <p className="mt-3 text-[12px] leading-relaxed text-neutral-400">The AI-generated HALO mark is a placeholder for this prototype.</p>
-            ) : null}
+            {project.description.split("\n").map((paragraph) => (
+              <p key={paragraph} className="mt-5 text-[15px] leading-[1.8667] text-neutral-200 max-w-[70ch]">
+                {paragraph}
+              </p>
+            ))}
             {isSignal ? <p className="mt-4 text-[12px] leading-relaxed text-neutral-400">Public demo: scripted conversation, without a microphone or API key.</p> : null}
           </div>
 

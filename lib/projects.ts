@@ -249,18 +249,16 @@ GOALS
     slug: "brand-designer",
     category: "AI PRODUCT TOOL",
     title: "Brand Designer",
-    subtitle: "A creative workspace for exploring and applying a coherent brand identity.",
-    tileImage: "/projects/brand-designer/current.png",
-
-    // Expanded hero
-    heroImage: "/projects/brand-designer/current.png",
+    subtitle: "A workspace for testing brand identities in context.",
+    tileImage: "/projects/brand-designer/space.webp",
+    heroImage: "/projects/brand-designer/space.webp",
     heroWidth: 2880,
-    heroHeight: 2000,
+    heroHeight: 1840,
     preserveImageDetail: true,
     heroMaxWidth: "none",
 
     description:
-      "A workspace for shaping type, color, logos, and a campaign board as one identity. Curated starting points and explicit apply decisions keep the designer involved from exploration through handoff.",
+      "A color can look great as a swatch and get lost on a button. I designed and built Brand Designer so I could judge type, color, and imagery together on a campaign board as I worked.",
 
     links: {
       demo: "https://brand-designer-three.vercel.app",
@@ -275,72 +273,37 @@ GOALS
 
     supportingMedia: [
       {
-        src: "/projects/brand-designer/board-current.png",
-        alt: "Current Brand Designer campaign board showing the default type, palette, headline, and call to action",
-        width: 1440,
-        height: 900,
-        caption: "Current default board: type, palette, and editable campaign copy are composed together. The artwork area is empty in this capture.",
+        src: "/projects/brand-designer/type.webp",
+        alt: "Headland set in Gabarito and Hanken Grotesk at display, headline, and body sizes",
+        width: 2880,
+        height: 1180,
+        caption: "For Headland, a fictional coastal retreat, I tried the name at three sizes. Gabarito carries the name and headlines. Hanken Grotesk handles the smaller copy.",
         span: "full",
-        aspect: "landscape",
       },
       {
-        src: "/projects/brand-designer/handoff-current.png",
-        alt: "Current Brand Designer campaign board shown in its export layout",
-        width: 1800,
-        height: 1158,
-        caption: "Current handoff layout, captured in the browser: the campaign composition, palette, and type choices. The export ZIP includes a PDF, JSON, CSS, and a Tailwind snippet.",
+        src: "/projects/brand-designer/palette.webp",
+        alt: "Applied workspace with a locked peach swatch, warm white, and deep green",
+        width: 2880,
+        height: 1042,
+        caption: "The peach button echoes the morning sky in the photograph. Locking that swatch keeps it in place when the other colors shuffle.",
         span: "full",
-        aspect: "landscape",
       },
       {
-        src: "/projects/brand-designer/type_2400x1350.png",
-        alt: "Brand Designer — typography screen",
-        caption:
-          "Earlier version: type exploration with previews, locks, and suggestions.",
+        src: "/projects/brand-designer/headland.webp",
+        alt: "Headland campaign board with the headline Stay a little longer beside a misty sea stack, with color and type specifications below",
+        width: 2160,
+        height: 1360,
+        caption: "The finished board pairs the coastal photograph with Headland’s type and color choices.",
         span: "full",
-        aspect: "landscape",
-      },
-      {
-        src: "/projects/brand-designer/palette.png",
-        alt: "Brand Designer — palette screen",
-        caption:
-          "Earlier version: palette exploration with lockable shuffles.",
-        span: "full",
-        aspect: "landscape",
-      },
-      {
-        src: "/projects/brand-designer/logo_2400x1350.png",
-        alt: "Brand Designer — logo screen",
-        caption: "Earlier version: prompt-driven logo exploration and export controls.",
-        span: "full",
-        aspect: "landscape",
-      },
-      {
-        src: "/projects/brand-designer/preview.png",
-        alt: "Brand Designer — board preview",
-        caption: "Earlier version: a brand board for review and handoff.",
-        span: "full",
-        aspect: "portrait",
-      },
-
-      {
-        src: "/projects/brand-designer/zip_2400x1350.png",
-        alt: "Brand Designer — token export",
-        caption: "Earlier version: an export pack for reusable brand assets.",
-        span: "full",
-        aspect: "landscape",
       },
     ],
 
     conclusion: `
-DESIGN APPROACH
-I designed Brand Designer as an interactive system rather than a one-shot generator. Curated type and palette choices, locks, and explicit apply decisions give the designer room to explore while keeping control over the resulting identity.
+DESIGNING FOR COMPARISON
+I wanted to keep the parts of a direction that were working while trying alternatives. Designers can lock a color, preview a new type pairing before applying it, or swap the photograph without rewriting the campaign. I included nine images across Nature, Space, and Urban so the first board is ready to judge. Designers can also upload their own artwork or ask AI to generate a background.
 
 HANDOFF
-The current default workspace exported a ZIP containing a PDF board, brand JSON, CSS variables, and a Tailwind snippet. The board above shows the export layout captured in the browser; the earlier export capture documents a previous version.
-
-VALIDATION
-The public workspace can be explored with its default content. Provider generation was checked with fixtures; live image-generation quality remains unverified.
+The same choices drive the preview and the export. One ZIP gives the team a PDF for review, the selected artwork, and the values a developer can use in JSON, CSS, and Tailwind.
 `.trim(),
   },
 

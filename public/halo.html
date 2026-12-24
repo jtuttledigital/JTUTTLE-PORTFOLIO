@@ -94,6 +94,18 @@ body:has(#drawer:not([hidden])) nav{transition:none}
 @media(max-width:499px){
  body:has(#drawer:not([hidden])) nav{visibility:hidden}
 }
+
+body.still:is(.investigation,.approval) #drawer.ops{transform:translateY(-50%);left:26px;width:348px;max-width:none;max-height:none;padding:20px;overflow:hidden}
+.still #drawer .record~h2,.still #drawer .record~h2~*,.still #drawer .quiet:last-child,.still #drawer .dismiss{display:none}
+.still.investigation #drawer .unit~p,.still.investigation #drawer .unit~p~*{display:none}
+.still.approval #drawer .record+p,.still.approval #drawer>small{display:none}
+.still.approval #drawer.ops h2{margin-top:0}
+.still #drawer .unit{padding:10px 14px;margin-top:7px}
+.still #drawer .unit em{font-size:14px}
+.still #drawer.ops h2{font-size:22px}
+.still #drawer.ops p{margin:8px 0}
+.still #drawer.ops .record{font-size:14px}
+.still.approval #drawer.ops .primary{margin-top:6px}
 </style>
 <canvas aria-label="Rotating security particle field"></canvas>
 <button id=cluster hidden title="Inspect Finance cluster" onclick="focusAlert()"></button>
@@ -572,11 +584,11 @@ $('#reset').onclick=()=>{frame();ui()}
 $('#minus').innerHTML=icon(11);$('#plus').innerHTML=icon(12);$('#back').innerHTML=icon(16)
 tip.onclick=()=>{if(hit)enter(hit.n)}
 function clock(){$('#time').textContent=new Date().toTimeString().slice(0,8)}
-const still=window.parent!==window && ['#alert','#identity','#event'].includes(location.hash)
+const still=window.parent!==window && ['#alert','#identity','#event','#investigation','#approval'].includes(location.hash)
 if(!still){clock();setInterval(clock,1000)}
 
 function placeDrawer(){
- if(drawer.hidden)return
+ if(still||drawer.hidden)return
  const anchor=nav.querySelector('button.current')
  if(!anchor||matchMedia('(max-width:720px),(max-height:580px)').matches){
   drawer.style.top='';return
@@ -802,13 +814,19 @@ if(still){
  document.body.classList.add('still',scene)
  paused=true
  severity(2);stress=.64
- if(scene!=='alert')jump(scene==='identity'?maya.id:session.children[1].id)
+ const reviewScene=scene==='investigation'||scene==='approval'
+ if(reviewScene){
+   phaseNo=scene==='approval'?5:4
+   show('case')
+ }else if(scene!=='alert')jump(scene==='identity'?maya.id:session.children[1].id)
  function renderStill(){
    resize();t=scene==='alert'?4.5:2
    scale=goal=scene==='alert'?2.25:scene==='identity'?1.65:1.4
    x=y=0
    draw()
-   if(scene==='alert'){
+   if(reviewScene){
+     drawer.style.top='50%'
+   }else if(scene==='alert'){
      x=w*.43-w/2-alertX*r*scale
      y=h*.51-centerY()-alertY*r*scale
      draw()
